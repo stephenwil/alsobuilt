@@ -1,0 +1,19 @@
+slug: tallyboard
+category: devtools-infra
+name: Tallyboard
+repo: https://github.com/stephenwil/tallyboard
+tagline: Self-hosted live dashboard for agent jobs, long-running builds, cross-machine handoffs, and 3D printer monitoring
+arch: Web
+model: Standalone
+license: MIT
+stage: Prod
+stack: Python stdlib + HTML/CSS/JavaScript
+region: Global
+stars: 0
+traits:
+  - python
+  - self-hosted
+  - multi-agent
+  - realtime
+  - cli
+  - hardware
