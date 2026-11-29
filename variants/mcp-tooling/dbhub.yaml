@@ -9,7 +9,7 @@ license: MIT
 stage: Prod
 stack: TypeScript + Node.js
 region: Global
-stars: 4011
+stars: 4021
 traits:
   - mcp
   - cli

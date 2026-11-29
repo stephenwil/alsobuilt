@@ -9,7 +9,7 @@ license: MIT
 stage: Prod
 stack: TypeScript + Python + MCP
 region: US
-stars: 92311
+stars: 92342
 traits:
   - mcp
   - cli

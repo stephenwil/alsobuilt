@@ -9,7 +9,7 @@ license: MIT
 stage: Prod
 stack: C + Lua/JS/Wasm
 region: Global
-stars: 6206
+stars: 6213
 traits:
   - gamedev
   - local-first
