@@ -9,7 +9,7 @@ license: Apache-2
 stage: Prod
 stack: Python + Tree-sitter + Git
 region: US
-stars: 50306
+stars: 50321
 traits:
   - cli
   - local-first

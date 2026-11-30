@@ -9,7 +9,7 @@ license: MIT
 stage: Proto
 stack: TypeScript + SQLite
 region: Global
-stars: 187
+stars: 255
 traits:
   - local-first
   - typescript

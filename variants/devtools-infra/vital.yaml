@@ -9,7 +9,7 @@ license: GPL-3
 stage: Prod
 stack: C++ + JUCE + OpenGL
 region: Global
-stars: 2229
+stars: 2231
 traits:
   - audio-synth
   - local-first

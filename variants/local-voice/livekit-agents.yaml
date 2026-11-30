@@ -9,7 +9,7 @@ license: Apache-2
 stage: Prod
 stack: Python + Node.js + WebRTC
 region: US
-stars: 15405
+stars: 15411
 traits:
   - voice
   - realtime

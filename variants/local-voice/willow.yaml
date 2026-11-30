@@ -9,7 +9,7 @@ license: Apache-2
 stage: Prod
 stack: C + ESP-IDF + Local ASR
 region: Global
-stars: 3148
+stars: 3149
 traits:
   - voice
   - local-first

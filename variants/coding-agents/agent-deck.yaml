@@ -9,7 +9,7 @@ license: MIT
 stage: Beta
 stack: Go + Bubble Tea
 region: Global
-stars: 1332
+stars: 1337
 traits:
   - cli
   - multi-agent

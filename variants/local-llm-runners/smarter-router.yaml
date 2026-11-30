@@ -9,7 +9,7 @@ license: MIT
 stage: Proto
 stack: Python + FastAPI
 region: Global
-stars: 166
+stars: 165
 traits:
   - local-first
   - self-hosted

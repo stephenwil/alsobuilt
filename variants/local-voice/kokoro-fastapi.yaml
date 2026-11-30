@@ -9,7 +9,7 @@ license: Apache-2
 stage: Beta
 stack: Python + FastAPI + ONNX + Docker
 region: Global
-stars: 5743
+stars: 5744
 traits:
   - voice
   - local-first

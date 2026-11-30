@@ -9,7 +9,7 @@ license: AGPL
 stage: Beta
 stack: Swift + iOS
 region: Global
-stars: 2250
+stars: 2360
 traits:
   - mobile
   - realtime
