@@ -9,7 +9,7 @@ license: MIT
 stage: Prod
 stack: Node.js + React + Electron + LanceDB
 region: Global
-stars: 68786
+stars: 68829
 traits:
   - local-first
   - self-hosted
