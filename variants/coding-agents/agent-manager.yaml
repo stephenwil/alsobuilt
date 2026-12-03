@@ -9,7 +9,7 @@ license: Apache-2
 stage: Proto
 stack: Go + Terminal
 region: Global
-stars: 718
+stars: 720
 traits:
   - cli
   - multi-agent

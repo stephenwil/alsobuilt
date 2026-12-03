@@ -9,7 +9,7 @@ license: MIT
 stage: Prod
 stack: Haxe + Electron + JSON
 region: Global
-stars: 5043
+stars: 5050
 traits:
   - gamedev
   - local-first
