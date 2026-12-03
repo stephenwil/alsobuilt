@@ -1,0 +1,20 @@
+slug: tessella
+category: music-synthesis
+name: Tessella
+repo: https://github.com/stephenwil/tessella-showcase
+demo: https://stephenwil.github.io/tessella-showcase/
+tagline: Generative four-track virtual synthesizer and sound design studio running in the browser
+arch: Web
+model: Standalone
+license: GPL-3
+stage: Prod
+stack: JavaScript + WebAssembly + Web Audio
+region: Global
+stars: 0
+traits:
+  - browser
+  - local-first
+  - audio-synth
+  - realtime
+x: 0.42
+y: 0.48

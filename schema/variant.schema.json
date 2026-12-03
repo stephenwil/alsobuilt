@@ -33,7 +33,8 @@
         "agent-workflows",
         "hardware-embedded",
         "gamedev-retro",
-        "devtools-infra"
+        "devtools-infra",
+        "music-synthesis"
       ]
     },
     "name": {

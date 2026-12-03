@@ -40,6 +40,7 @@ body:
         - hardware-embedded
         - gamedev-retro
         - devtools-infra
+        - music-synthesis
         - other (suggest a new category below)
     validations:
       required: true
