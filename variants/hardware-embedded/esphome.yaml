@@ -9,7 +9,7 @@ license: GPL-3
 stage: Prod
 stack: C++ + Python + ESP32
 region: Global
-stars: 12232
+stars: 12236
 traits:
   - hardware
   - self-hosted

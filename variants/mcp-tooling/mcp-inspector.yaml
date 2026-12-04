@@ -9,7 +9,7 @@ license: MIT
 stage: Prod
 stack: TypeScript + React + Node.js
 region: Global
-stars: 11411
+stars: 11422
 traits:
   - mcp
   - typescript

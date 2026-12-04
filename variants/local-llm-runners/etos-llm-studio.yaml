@@ -9,7 +9,7 @@ license: GPL-3
 stage: Proto
 stack: Swift + SwiftUI + llama.cpp
 region: Global
-stars: 227
+stars: 228
 traits:
   - mobile
   - local-first
