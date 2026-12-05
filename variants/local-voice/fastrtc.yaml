@@ -9,7 +9,7 @@ license: MIT
 stage: Beta
 stack: Python + FastAPI + WebRTC
 region: Global
-stars: 4642
+stars: 4641
 traits:
   - voice
   - realtime

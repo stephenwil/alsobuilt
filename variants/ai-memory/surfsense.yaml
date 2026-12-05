@@ -9,7 +9,7 @@ license: Apache-2
 stage: Beta
 stack: Python + FastAPI + Next.js + pgvector
 region: Global
-stars: 17325
+stars: 17341
 traits:
   - self-hosted
   - rag

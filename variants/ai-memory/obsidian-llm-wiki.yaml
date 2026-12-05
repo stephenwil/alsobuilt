@@ -9,7 +9,7 @@ license: Apache-2
 stage: Beta
 stack: TypeScript + Obsidian
 region: Global
-stars: 831
+stars: 833
 traits:
   - local-first
   - markdown

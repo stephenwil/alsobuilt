@@ -9,7 +9,7 @@ license: Apache-2
 stage: Prod
 stack: TypeScript + VS Code + JetBrains
 region: US
-stars: 36619
+stars: 36622
 traits:
   - typescript
   - local-first
