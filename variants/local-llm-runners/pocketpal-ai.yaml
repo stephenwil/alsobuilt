@@ -9,7 +9,7 @@ license: MIT
 stage: Prod
 stack: React Native + TypeScript + llama.rn
 region: Global
-stars: 10059
+stars: 10093
 traits:
   - mobile
   - local-first

@@ -9,7 +9,7 @@ license: MIT
 stage: Prod
 stack: TypeScript + React + GBDK
 region: Global
-stars: 9479
+stars: 9481
 traits:
   - gamedev
   - local-first

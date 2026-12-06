@@ -9,7 +9,7 @@ license: MIT
 stage: Prod
 stack: Go + Python + Postgres
 region: EU
-stars: 39672
+stars: 39673
 traits:
   - self-hosted
   - rag

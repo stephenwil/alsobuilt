@@ -9,7 +9,7 @@ license: Apache-2
 stage: Beta
 stack: Rust + Python
 region: US
-stars: 69027
+stars: 69030
 traits:
   - local-first
   - cli
