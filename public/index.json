@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T12:49:06.115Z",
+  "generatedAt": "2026-12-07T14:32:47.265Z",
   "categories": [
     {
       "slug": "ai-memory",
@@ -70,7 +70,7 @@
       "stage": "Prod",
       "stack": "TypeScript + Bun + TUI",
       "region": "Global",
-      "stars": 231333,
+      "stars": 231567,
       "traits": [
         "cli",
         "typescript",
@@ -92,7 +92,8 @@
         230708,
         230918,
         231172,
-        231333
+        231333,
+        231567
       ]
     },
     {
@@ -107,7 +108,7 @@
       "stage": "Prod",
       "stack": "Go + C++ + llama.cpp",
       "region": "US",
-      "stars": 189337,
+      "stars": 189468,
       "traits": [
         "local-first",
         "cli",
@@ -128,7 +129,8 @@
         188912,
         189038,
         189195,
-        189337
+        189337,
+        189468
       ]
     },
     {
@@ -143,7 +145,7 @@
       "stage": "Prod",
       "stack": "Python + Next.js + Docker",
       "region": "Global",
-      "stars": 162510,
+      "stars": 162569,
       "traits": [
         "self-hosted",
         "multi-agent",
@@ -165,7 +167,8 @@
         162321,
         162389,
         162454,
-        162510
+        162510,
+        162569
       ]
     },
     {
@@ -180,7 +183,7 @@
       "stage": "Prod",
       "stack": "Svelte + Python + FastAPI + Docker",
       "region": "Global",
-      "stars": 160352,
+      "stars": 160445,
       "traits": [
         "self-hosted",
         "local-first",
@@ -203,7 +206,8 @@
         160094,
         160182,
         160283,
-        160352
+        160352,
+        160445
       ]
     },
     {
@@ -218,7 +222,7 @@
       "stage": "Prod",
       "stack": "C++ + CUDA + Metal + Vulkan",
       "region": "Global",
-      "stars": 137838,
+      "stars": 138013,
       "traits": [
         "local-first",
         "cli",
@@ -238,7 +242,8 @@
         137061,
         137196,
         137415,
-        137838
+        137838,
+        138013
       ]
     },
     {
@@ -253,7 +258,7 @@
       "stage": "Prod",
       "stack": "Python + Playwright",
       "region": "EU",
-      "stars": 122868,
+      "stars": 122959,
       "traits": [
         "browser",
         "python",
@@ -274,7 +279,8 @@
         122619,
         122717,
         122794,
-        122868
+        122868,
+        122959
       ]
     },
     {
@@ -289,7 +295,7 @@
       "stage": "Prod",
       "stack": "Python + CUDA + C++",
       "region": "US",
-      "stars": 98309,
+      "stars": 98387,
       "traits": [
         "self-hosted",
         "open-weights",
@@ -310,7 +316,8 @@
         98068,
         98156,
         98249,
-        98309
+        98309,
+        98387
       ]
     },
     {
@@ -325,7 +332,7 @@
       "stage": "Prod",
       "stack": "Python + Docker + React",
       "region": "Global",
-      "stars": 94993,
+      "stars": 95057,
       "traits": [
         "multi-agent",
         "self-hosted",
@@ -347,7 +354,8 @@
         94777,
         94840,
         94921,
-        94993
+        94993,
+        95057
       ]
     },
     {
@@ -362,7 +370,7 @@
       "stage": "Prod",
       "stack": "TypeScript + Python + MCP",
       "region": "US",
-      "stars": 92590,
+      "stars": 92620,
       "traits": [
         "mcp",
         "cli",
@@ -384,7 +392,8 @@
         92467,
         92508,
         92550,
-        92590
+        92590,
+        92620
       ]
     },
     {
@@ -399,7 +408,7 @@
       "stage": "Prod",
       "stack": "TypeScript + VS Code + MCP",
       "region": "US",
-      "stars": 72095,
+      "stars": 72106,
       "traits": [
         "mcp",
         "browser",
@@ -421,7 +430,8 @@
         72039,
         72054,
         72073,
-        72095
+        72095,
+        72106
       ]
     },
     {
@@ -436,7 +446,7 @@
       "stage": "Prod",
       "stack": "Python + TypeScript + Qdrant",
       "region": "US",
-      "stars": 70119,
+      "stars": 70166,
       "traits": [
         "multi-agent",
         "python",
@@ -458,7 +468,8 @@
         69968,
         70033,
         70085,
-        70119
+        70119,
+        70166
       ]
     },
     {
@@ -473,7 +484,7 @@
       "stage": "Beta",
       "stack": "Rust + Python",
       "region": "US",
-      "stars": 69030,
+      "stars": 69034,
       "traits": [
         "local-first",
         "cli",
@@ -495,7 +506,8 @@
         69018,
         69022,
         69027,
-        69030
+        69030,
+        69034
       ]
     },
     {
@@ -510,7 +522,7 @@
       "stage": "Prod",
       "stack": "Node.js + React + Electron + LanceDB",
       "region": "Global",
-      "stars": 68950,
+      "stars": 68983,
       "traits": [
         "local-first",
         "self-hosted",
@@ -533,7 +545,8 @@
         68865,
         68895,
         68924,
-        68950
+        68950,
+        68983
       ]
     },
     {
@@ -548,7 +561,7 @@
       "stage": "Prod",
       "stack": "TypeScript + Node.js",
       "region": "US",
-      "stars": 65970,
+      "stars": 66027,
       "traits": [
         "mcp",
         "typescript",
@@ -569,7 +582,8 @@
         65804,
         65852,
         65917,
-        65970
+        65970,
+        66027
       ]
     },
     {
@@ -585,7 +599,7 @@
       "lesson": "Unbounded agent-to-agent chat loops burn tokens quickly; modern successors favor explicit state graphs and typed tools.",
       "stack": "Python + .NET",
       "region": "US",
-      "stars": 61966,
+      "stars": 61970,
       "traits": [
         "multi-agent",
         "python"
@@ -604,7 +618,8 @@
         61966,
         61972,
         61966,
-        61966
+        61966,
+        61970
       ]
     },
     {
@@ -619,7 +634,7 @@
       "stage": "Prod",
       "stack": "Python",
       "region": "US",
-      "stars": 61562,
+      "stars": 61605,
       "traits": [
         "multi-agent",
         "python",
@@ -640,7 +655,8 @@
         61451,
         61488,
         61532,
-        61562
+        61562,
+        61605
       ]
     },
     {
@@ -655,7 +671,7 @@
       "stage": "Prod",
       "stack": "Rust + Electron + MCP",
       "region": "US",
-      "stars": 57356,
+      "stars": 57393,
       "traits": [
         "rust",
         "cli",
@@ -678,7 +694,8 @@
         57260,
         57285,
         57323,
-        57356
+        57356,
+        57393
       ]
     },
     {
@@ -693,7 +710,7 @@
       "stage": "Prod",
       "stack": "C++ + Metal + CoreML",
       "region": "BG",
-      "stars": 55948,
+      "stars": 55978,
       "traits": [
         "local-first",
         "voice",
@@ -715,7 +732,8 @@
         55808,
         55861,
         55911,
-        55948
+        55948,
+        55978
       ]
     },
     {
@@ -731,7 +749,7 @@
       "lesson": "One-shot repo generation hit context/debugging ceilings; iterative file-diff agents and live previews won.",
       "stack": "Python",
       "region": "EU",
-      "stars": 54922,
+      "stars": 54919,
       "traits": [
         "cli",
         "python"
@@ -750,7 +768,8 @@
         54928,
         54928,
         54924,
-        54922
+        54922,
+        54919
       ]
     },
     {
@@ -765,7 +784,7 @@
       "stage": "Prod",
       "stack": "Python + Tree-sitter + Git",
       "region": "US",
-      "stars": 50381,
+      "stars": 50387,
       "traits": [
         "cli",
         "local-first",
@@ -786,7 +805,8 @@
         50342,
         50356,
         50373,
-        50381
+        50381,
+        50387
       ]
     },
     {
@@ -801,7 +821,7 @@
       "stage": "Beta",
       "stack": "Rust + ECS + wgpu",
       "region": "Global",
-      "stars": 50242,
+      "stars": 50259,
       "traits": [
         "gamedev",
         "rust",
@@ -822,7 +842,8 @@
         50170,
         50192,
         50207,
-        50242
+        50242,
+        50259
       ]
     },
     {
@@ -837,7 +858,7 @@
       "stage": "Prod",
       "stack": "Rust + Tauri + TypeScript",
       "region": "Global",
-      "stars": 46485,
+      "stars": 46499,
       "traits": [
         "local-first",
         "rust",
@@ -859,7 +880,8 @@
         46352,
         46387,
         46439,
-        46485
+        46485,
+        46499
       ]
     },
     {
@@ -874,7 +896,7 @@
       "stage": "Prod",
       "stack": "Python + TypeScript",
       "region": "US",
-      "stars": 45908,
+      "stars": 45950,
       "traits": [
         "multi-agent",
         "python",
@@ -896,7 +918,8 @@
         45739,
         45797,
         45865,
-        45908
+        45908,
+        45950
       ]
     },
     {
@@ -911,7 +934,7 @@
       "stage": "Prod",
       "stack": "Rust + Iced + libpcap",
       "region": "Global",
-      "stars": 43590,
+      "stars": 43671,
       "traits": [
         "rust",
         "local-first",
@@ -931,7 +954,8 @@
         43476,
         43490,
         43533,
-        43590
+        43590,
+        43671
       ]
     },
     {
@@ -946,7 +970,7 @@
       "stage": "Prod",
       "stack": "TypeScript + Playwright",
       "region": "US",
-      "stars": 40592,
+      "stars": 40650,
       "traits": [
         "mcp",
         "browser",
@@ -968,7 +992,8 @@
         40449,
         40492,
         40551,
-        40592
+        40592,
+        40650
       ]
     },
     {
@@ -983,7 +1008,7 @@
       "stage": "Prod",
       "stack": "Go + Python + Postgres",
       "region": "EU",
-      "stars": 39673,
+      "stars": 39676,
       "traits": [
         "self-hosted",
         "rag",
@@ -1004,7 +1029,8 @@
         39666,
         39666,
         39672,
-        39673
+        39673,
+        39676
       ]
     },
     {
@@ -1020,7 +1046,7 @@
       "lesson": "Showed pure vision GUI grounding works on desktop apps, while hybrid DOM+MCP agents remain faster and more reliable.",
       "stack": "TypeScript + Electron + Vision Models",
       "region": "APAC",
-      "stars": 39611,
+      "stars": 39608,
       "traits": [
         "browser",
         "typescript",
@@ -1042,7 +1068,8 @@
         39595,
         39595,
         39600,
-        39611
+        39611,
+        39608
       ]
     },
     {
@@ -1057,7 +1084,7 @@
       "stage": "Prod",
       "stack": "Python + Django + Postgres",
       "region": "Global",
-      "stars": 38370,
+      "stars": 38378,
       "traits": [
         "local-first",
         "markdown",
@@ -1080,7 +1107,8 @@
         38330,
         38340,
         38359,
-        38370
+        38370,
+        38378
       ]
     },
     {
@@ -1095,7 +1123,7 @@
       "stage": "Prod",
       "stack": "TypeScript + VS Code + JetBrains",
       "region": "US",
-      "stars": 36626,
+      "stars": 36634,
       "traits": [
         "typescript",
         "local-first",
@@ -1116,7 +1144,8 @@
         36609,
         36619,
         36622,
-        36626
+        36626,
+        36634
       ]
     },
     {
@@ -1131,7 +1160,7 @@
       "stage": "Prod",
       "stack": "Go + Docker",
       "region": "US",
-      "stars": 35015,
+      "stars": 35045,
       "traits": [
         "mcp",
         "cli",
@@ -1151,7 +1180,8 @@
         34929,
         34948,
         34990,
-        35015
+        35015,
+        35045
       ]
     },
     {
@@ -1166,7 +1196,7 @@
       "stage": "Beta",
       "stack": "Python + NetworkX + Kuzu + Vector DB",
       "region": "Global",
-      "stars": 33863,
+      "stars": 33879,
       "traits": [
         "python",
         "rag",
@@ -1188,7 +1218,8 @@
         33814,
         33830,
         33852,
-        33863
+        33863,
+        33879
       ]
     },
     {
@@ -1203,7 +1234,7 @@
       "stage": "Beta",
       "stack": "Python + Neo4j",
       "region": "US",
-      "stars": 33340,
+      "stars": 33372,
       "traits": [
         "multi-agent",
         "python",
@@ -1225,7 +1256,8 @@
         33270,
         33294,
         33320,
-        33340
+        33340,
+        33372
       ]
     },
     {
@@ -1240,7 +1272,7 @@
       "stage": "Prod",
       "stack": "TypeScript + React + SQLite",
       "region": "Global",
-      "stars": 30722,
+      "stars": 30751,
       "traits": [
         "local-first",
         "self-hosted",
@@ -1260,7 +1292,8 @@
         30616,
         30647,
         30693,
-        30722
+        30722,
+        30751
       ]
     },
     {
@@ -1275,7 +1308,7 @@
       "stage": "Prod",
       "stack": "TypeScript + Node.js",
       "region": "US",
-      "stars": 30036,
+      "stars": 30059,
       "traits": [
         "typescript",
         "multi-agent",
@@ -1297,7 +1330,8 @@
         29979,
         30003,
         30018,
-        30036
+        30036,
+        30059
       ]
     },
     {
@@ -1312,7 +1346,7 @@
       "stage": "Prod",
       "stack": "Python + Pydantic + MCP",
       "region": "US",
-      "stars": 28871,
+      "stars": 28888,
       "traits": [
         "mcp",
         "python",
@@ -1333,7 +1367,8 @@
         28861,
         28872,
         28864,
-        28871
+        28871,
+        28888
       ]
     },
     {
@@ -1348,7 +1383,7 @@
       "stage": "Prod",
       "stack": "Python + CTranslate2",
       "region": "EU",
-      "stars": 27277,
+      "stars": 27314,
       "traits": [
         "voice",
         "local-first",
@@ -1369,7 +1404,8 @@
         27193,
         27221,
         27242,
-        27277
+        27277,
+        27314
       ]
     },
     {
@@ -1384,7 +1420,7 @@
       "stage": "Prod",
       "stack": "TypeScript + Playwright",
       "region": "US",
-      "stars": 26271,
+      "stars": 26281,
       "traits": [
         "browser",
         "typescript",
@@ -1404,7 +1440,8 @@
         26232,
         26245,
         26257,
-        26271
+        26271,
+        26281
       ]
     },
     {
@@ -1419,7 +1456,7 @@
       "stage": "Prod",
       "stack": "Python + Postgres + pgvector",
       "region": "US",
-      "stars": 25665,
+      "stars": 25674,
       "traits": [
         "multi-agent",
         "python",
@@ -1441,7 +1478,8 @@
         25629,
         25643,
         25655,
-        25665
+        25665,
+        25674
       ]
     },
     {
@@ -1478,6 +1516,7 @@
         24233,
         24231,
         24225,
+        24226,
         24226
       ]
     },
@@ -1493,7 +1532,7 @@
       "stage": "Prod",
       "stack": "Python + Playwright + Vision LLMs",
       "region": "US",
-      "stars": 23622,
+      "stars": 23627,
       "traits": [
         "browser",
         "python",
@@ -1514,7 +1553,8 @@
         23597,
         23605,
         23615,
-        23622
+        23622,
+        23627
       ]
     },
     {
@@ -1529,7 +1569,7 @@
       "stage": "Prod",
       "stack": "Rust + TUI",
       "region": "Global",
-      "stars": 23527,
+      "stars": 23536,
       "traits": [
         "rust",
         "cli",
@@ -1549,7 +1589,8 @@
         23499,
         23510,
         23516,
-        23527
+        23527,
+        23536
       ]
     },
     {
@@ -1586,6 +1627,7 @@
         22363,
         22363,
         22360,
+        22360,
         22360
       ]
     },
@@ -1601,7 +1643,7 @@
       "stage": "Prod",
       "stack": "Python + Pydantic",
       "region": "EU",
-      "stars": 21552,
+      "stars": 21575,
       "traits": [
         "python",
         "mcp",
@@ -1622,7 +1664,8 @@
         21514,
         21534,
         21549,
-        21552
+        21552,
+        21575
       ]
     },
     {
@@ -1637,7 +1680,7 @@
       "stage": "Prod",
       "stack": "Python + Docker",
       "region": "US",
-      "stars": 20928,
+      "stars": 20936,
       "traits": [
         "cli",
         "python",
@@ -1658,7 +1701,8 @@
         20914,
         20918,
         20920,
-        20928
+        20928,
+        20936
       ]
     },
     {
@@ -1673,7 +1717,7 @@
       "stage": "Prod",
       "stack": "Python + WebRTC + Daily",
       "region": "US",
-      "stars": 17633,
+      "stars": 17645,
       "traits": [
         "voice",
         "realtime",
@@ -1695,7 +1739,8 @@
         17568,
         17593,
         17619,
-        17633
+        17633,
+        17645
       ]
     },
     {
@@ -1710,7 +1755,7 @@
       "stage": "Beta",
       "stack": "Python + FastAPI + Next.js + pgvector",
       "region": "Global",
-      "stars": 17398,
+      "stars": 17425,
       "traits": [
         "self-hosted",
         "rag",
@@ -1733,7 +1778,8 @@
         17303,
         17325,
         17341,
-        17398
+        17398,
+        17425
       ]
     },
     {
@@ -1748,7 +1794,7 @@
       "stage": "Prod",
       "stack": "Python + Node.js + WebRTC",
       "region": "US",
-      "stars": 15490,
+      "stars": 15506,
       "traits": [
         "voice",
         "realtime",
@@ -1770,7 +1816,8 @@
         15450,
         15465,
         15485,
-        15490
+        15490,
+        15506
       ]
     },
     {
@@ -1785,7 +1832,7 @@
       "stage": "Prod",
       "stack": "C++ + Python + ESP32",
       "region": "Global",
-      "stars": 12247,
+      "stars": 12249,
       "traits": [
         "hardware",
         "self-hosted",
@@ -1807,7 +1854,8 @@
         12232,
         12236,
         12244,
-        12247
+        12247,
+        12249
       ]
     },
     {
@@ -1822,7 +1870,7 @@
       "stage": "Prod",
       "stack": "Rust + TUI",
       "region": "Global",
-      "stars": 12229,
+      "stars": 12248,
       "traits": [
         "cli",
         "rust",
@@ -1843,7 +1891,8 @@
         12173,
         12196,
         12215,
-        12229
+        12229,
+        12248
       ]
     },
     {
@@ -1858,7 +1907,7 @@
       "stage": "Prod",
       "stack": "TypeScript + React + Node.js",
       "region": "Global",
-      "stars": 11434,
+      "stars": 11442,
       "traits": [
         "mcp",
         "typescript",
@@ -1879,7 +1928,8 @@
         11411,
         11422,
         11427,
-        11434
+        11434,
+        11442
       ]
     },
     {
@@ -1894,7 +1944,7 @@
       "stage": "Prod",
       "stack": "GDScript + Godot",
       "region": "Global",
-      "stars": 11316,
+      "stars": 11323,
       "traits": [
         "gamedev",
         "local-first"
@@ -1913,7 +1963,8 @@
         11282,
         11291,
         11303,
-        11316
+        11316,
+        11323
       ]
     },
     {
@@ -1928,7 +1979,7 @@
       "stage": "Prod",
       "stack": "Rust + Async Embedded",
       "region": "Global",
-      "stars": 10189,
+      "stars": 10192,
       "traits": [
         "hardware",
         "rust",
@@ -1949,7 +2000,8 @@
         10180,
         10184,
         10188,
-        10189
+        10189,
+        10192
       ]
     },
     {
@@ -1964,7 +2016,7 @@
       "stage": "Prod",
       "stack": "React Native + TypeScript + llama.rn",
       "region": "Global",
-      "stars": 10093,
+      "stars": 10131,
       "traits": [
         "mobile",
         "local-first",
@@ -1985,7 +2037,8 @@
         9992,
         10015,
         10059,
-        10093
+        10093,
+        10131
       ]
     },
     {
@@ -2021,6 +2074,7 @@
         9481,
         9479,
         9479,
+        9481,
         9481
       ]
     },
@@ -2036,7 +2090,7 @@
       "stage": "Prod",
       "stack": "Rust + Tauri + whisper.cpp",
       "region": "Global",
-      "stars": 8332,
+      "stars": 8340,
       "traits": [
         "voice",
         "local-first",
@@ -2057,7 +2111,8 @@
         8314,
         8316,
         8326,
-        8332
+        8332,
+        8340
       ]
     },
     {
@@ -2092,6 +2147,7 @@
         6232,
         6234,
         6241,
+        6240,
         6240
       ]
     },
@@ -2107,7 +2163,7 @@
       "stage": "Beta",
       "stack": "Python + FastAPI + ONNX + Docker",
       "region": "Global",
-      "stars": 5766,
+      "stars": 5771,
       "traits": [
         "voice",
         "local-first",
@@ -2130,7 +2186,8 @@
         5755,
         5760,
         5762,
-        5766
+        5766,
+        5771
       ]
     },
     {
@@ -2145,7 +2202,7 @@
       "stage": "Prod",
       "stack": "Haxe + Electron + JSON",
       "region": "Global",
-      "stars": 5069,
+      "stars": 5101,
       "traits": [
         "gamedev",
         "local-first"
@@ -2164,7 +2221,8 @@
         5050,
         5057,
         5064,
-        5069
+        5069,
+        5101
       ]
     },
     {
@@ -2201,6 +2259,7 @@
         4642,
         4642,
         4641,
+        4641,
         4641
       ]
     },
@@ -2216,7 +2275,7 @@
       "stage": "Prod",
       "stack": "TypeScript + Node.js",
       "region": "Global",
-      "stars": 4074,
+      "stars": 4081,
       "traits": [
         "mcp",
         "cli",
@@ -2237,7 +2296,8 @@
         4045,
         4054,
         4070,
-        4074
+        4074,
+        4081
       ]
     },
     {
@@ -2252,7 +2312,7 @@
       "stage": "Beta",
       "stack": "Python + MCP + A2A",
       "region": "Global",
-      "stars": 3984,
+      "stars": 3985,
       "traits": [
         "multi-agent",
         "mcp",
@@ -2273,7 +2333,8 @@
         3983,
         3983,
         3982,
-        3984
+        3984,
+        3985
       ]
     },
     {
@@ -2288,7 +2349,7 @@
       "stage": "Beta",
       "stack": "Rust + MCP",
       "region": "Global",
-      "stars": 3972,
+      "stars": 3973,
       "traits": [
         "mcp",
         "rust",
@@ -2309,7 +2370,8 @@
         3972,
         3974,
         3974,
-        3972
+        3972,
+        3973
       ]
     },
     {
@@ -2345,6 +2407,7 @@
         3895,
         3898,
         3902,
+        3902,
         3902
       ]
     },
@@ -2360,7 +2423,7 @@
       "stage": "Beta",
       "stack": "Python + TypeScript",
       "region": "Global",
-      "stars": 3460,
+      "stars": 3461,
       "traits": [
         "multi-agent",
         "python",
@@ -2381,7 +2444,8 @@
         3461,
         3461,
         3460,
-        3460
+        3460,
+        3461
       ]
     },
     {
@@ -2416,6 +2480,7 @@
         3327,
         3327,
         3327,
+        3328,
         3328
       ]
     },
@@ -2431,7 +2496,7 @@
       "stage": "Prod",
       "stack": "C + Lua + POSIX",
       "region": "Global",
-      "stars": 3238,
+      "stars": 3243,
       "traits": [
         "cli",
         "hardware",
@@ -2451,7 +2516,8 @@
         3236,
         3236,
         3237,
-        3238
+        3238,
+        3243
       ]
     },
     {
@@ -2466,7 +2532,7 @@
       "stage": "Prod",
       "stack": "C + ESP-IDF + Local ASR",
       "region": "Global",
-      "stars": 3148,
+      "stars": 3149,
       "traits": [
         "voice",
         "local-first",
@@ -2487,7 +2553,8 @@
         3149,
         3148,
         3148,
-        3148
+        3148,
+        3149
       ]
     },
     {
@@ -2523,6 +2590,7 @@
         3033,
         3034,
         3034,
+        3034,
         3034
       ]
     },
@@ -2538,7 +2606,7 @@
       "stage": "Beta",
       "stack": "Swift + iOS",
       "region": "Global",
-      "stars": 2480,
+      "stars": 2491,
       "traits": [
         "mobile",
         "realtime"
@@ -2557,7 +2625,8 @@
         2436,
         2459,
         2474,
-        2480
+        2480,
+        2491
       ]
     },
     {
@@ -2593,6 +2662,7 @@
         2335,
         2337,
         2338,
+        2340,
         2340
       ]
     },
@@ -2608,7 +2678,7 @@
       "stage": "Prod",
       "stack": "C++ + JUCE + OpenGL",
       "region": "Global",
-      "stars": 2236,
+      "stars": 2237,
       "traits": [
         "audio-synth",
         "local-first",
@@ -2629,7 +2699,8 @@
         2234,
         2233,
         2234,
-        2236
+        2236,
+        2237
       ]
     },
     {
@@ -2644,7 +2715,7 @@
       "stage": "Prod",
       "stack": "C++ + Qt + CAN",
       "region": "Global",
-      "stars": 1971,
+      "stars": 1973,
       "traits": [
         "hardware",
         "local-first",
@@ -2664,7 +2735,8 @@
         1967,
         1969,
         1970,
-        1971
+        1971,
+        1973
       ]
     },
     {
@@ -2700,6 +2772,7 @@
         1955,
         1958,
         1960,
+        1960,
         1960
       ]
     },
@@ -2715,7 +2788,7 @@
       "stage": "Prod",
       "stack": "WebAssembly + TypeScript + CLI",
       "region": "Global",
-      "stars": 1552,
+      "stars": 1553,
       "traits": [
         "gamedev",
         "local-first",
@@ -2737,7 +2810,8 @@
         1549,
         1549,
         1552,
-        1552
+        1552,
+        1553
       ]
     },
     {
@@ -2752,7 +2826,7 @@
       "stage": "Beta",
       "stack": "Go + Bubble Tea",
       "region": "Global",
-      "stars": 1363,
+      "stars": 1370,
       "traits": [
         "cli",
         "multi-agent",
@@ -2772,7 +2846,8 @@
         1346,
         1350,
         1358,
-        1363
+        1363,
+        1370
       ]
     },
     {
@@ -2808,6 +2883,7 @@
         1345,
         1345,
         1350,
+        1350,
         1350
       ]
     },
@@ -2823,7 +2899,7 @@
       "stage": "Beta",
       "stack": "TypeScript + Chromium Extension + MCP",
       "region": "Global",
-      "stars": 1311,
+      "stars": 1330,
       "traits": [
         "browser",
         "mcp",
@@ -2844,7 +2920,8 @@
         1267,
         1284,
         1297,
-        1311
+        1311,
+        1330
       ]
     },
     {
@@ -2859,7 +2936,7 @@
       "stage": "Beta",
       "stack": "TypeScript + React",
       "region": "Global",
-      "stars": 1147,
+      "stars": 1165,
       "traits": [
         "typescript",
         "multi-agent",
@@ -2879,7 +2956,8 @@
         1087,
         1110,
         1131,
-        1147
+        1147,
+        1165
       ]
     },
     {
@@ -2914,6 +2992,7 @@
         1042,
         1043,
         1047,
+        1052,
         1052
       ]
     },
@@ -2929,7 +3008,7 @@
       "stage": "Beta",
       "stack": "TypeScript + Obsidian",
       "region": "Global",
-      "stars": 836,
+      "stars": 841,
       "traits": [
         "local-first",
         "markdown",
@@ -2950,7 +3029,8 @@
         828,
         831,
         833,
-        836
+        836,
+        841
       ]
     },
     {
@@ -2965,7 +3045,7 @@
       "stage": "Proto",
       "stack": "TypeScript + SQLite",
       "region": "Global",
-      "stars": 741,
+      "stars": 742,
       "traits": [
         "local-first",
         "markdown",
@@ -2987,7 +3067,8 @@
         741,
         741,
         741,
-        741
+        741,
+        742
       ]
     },
     {
@@ -3022,6 +3103,7 @@
         720,
         720,
         722,
+        724,
         724
       ]
     },
@@ -3058,6 +3140,7 @@
         542,
         542,
         542,
+        542,
         542
       ]
     },
@@ -3073,7 +3156,7 @@
       "stage": "Proto",
       "stack": "Rust + ADB + MCP",
       "region": "Global",
-      "stars": 468,
+      "stars": 471,
       "traits": [
         "mobile",
         "mcp",
@@ -3095,7 +3178,8 @@
         455,
         456,
         456,
-        468
+        468,
+        471
       ]
     },
     {
@@ -3110,7 +3194,7 @@
       "stage": "Proto",
       "stack": "TypeScript + SQLite",
       "region": "Global",
-      "stars": 423,
+      "stars": 470,
       "traits": [
         "local-first",
         "typescript",
@@ -3130,7 +3214,44 @@
         406,
         423,
         423,
-        423
+        423,
+        470
+      ]
+    },
+    {
+      "slug": "openbrowser-ai",
+      "category": "browser-computer-use",
+      "name": "OpenBrowser",
+      "repo": "https://github.com/billy-enrizky/openbrowser-ai",
+      "tagline": "Lightweight Python browser automation framework using direct Chrome DevTools Protocol for fast web agents",
+      "arch": "SDK",
+      "model": "Hybrid",
+      "license": "MIT",
+      "stage": "Proto",
+      "stack": "Python + CDP",
+      "region": "Global",
+      "stars": 320,
+      "traits": [
+        "browser",
+        "python",
+        "local-first"
+      ],
+      "x": 0.39,
+      "y": 0.36,
+      "addedAt": "2026-11-24T22:46:10Z",
+      "spark": [
+        279,
+        279,
+        279,
+        279,
+        279,
+        279,
+        279,
+        279,
+        279,
+        280,
+        280,
+        320
       ]
     },
     {
@@ -3165,42 +3286,8 @@
         282,
         282,
         282,
+        283,
         283
-      ]
-    },
-    {
-      "slug": "openbrowser-ai",
-      "category": "browser-computer-use",
-      "name": "OpenBrowser",
-      "repo": "https://github.com/billy-enrizky/openbrowser-ai",
-      "tagline": "Lightweight Python browser automation framework using direct Chrome DevTools Protocol for fast web agents",
-      "arch": "SDK",
-      "model": "Hybrid",
-      "license": "MIT",
-      "stage": "Proto",
-      "stack": "Python + CDP",
-      "region": "Global",
-      "stars": 280,
-      "traits": [
-        "browser",
-        "python",
-        "local-first"
-      ],
-      "x": 0.39,
-      "y": 0.36,
-      "addedAt": "2026-11-24T22:46:10Z",
-      "spark": [
-        279,
-        279,
-        279,
-        279,
-        279,
-        279,
-        279,
-        279,
-        279,
-        280,
-        280
       ]
     },
     {
@@ -3215,7 +3302,7 @@
       "stage": "Proto",
       "stack": "Python + Whisper + Piper",
       "region": "Global",
-      "stars": 241,
+      "stars": 242,
       "traits": [
         "voice",
         "cli",
@@ -3237,7 +3324,8 @@
         241,
         241,
         241,
-        241
+        241,
+        242
       ]
     },
     {
@@ -3270,6 +3358,7 @@
         226,
         226,
         227,
+        228,
         228,
         228,
         228
@@ -3308,6 +3397,7 @@
         220,
         220,
         220,
+        220,
         220
       ]
     },
@@ -3334,6 +3424,7 @@
       "y": 0.38,
       "addedAt": "2026-11-24T23:54:05Z",
       "spark": [
+        206,
         206,
         206,
         206,
@@ -3380,6 +3471,7 @@
         164,
         164,
         165,
+        165,
         165
       ]
     },
@@ -3416,6 +3508,7 @@
         159,
         160,
         160,
+        160,
         160
       ]
     },
@@ -3450,6 +3543,7 @@
         154,
         154,
         155,
+        155,
         155
       ]
     },
@@ -3477,6 +3571,7 @@
       "y": 0.34,
       "addedAt": "2026-11-25T10:27:59Z",
       "spark": [
+        0,
         0,
         0,
         0,
@@ -3520,6 +3615,7 @@
         0,
         0,
         0,
+        0,
         0
       ]
     },
@@ -3547,6 +3643,7 @@
       "y": 0.48,
       "addedAt": "2026-12-03T05:27:10Z",
       "spark": [
+        0,
         0,
         0,
         0
@@ -3587,6 +3684,7 @@
         0,
         0,
         0,
+        0,
         0
       ]
     },
@@ -3613,8 +3711,9 @@
       ],
       "x": 0.52,
       "y": 0.38,
-      "addedAt": "2026-12-06T12:48:21.376Z",
+      "addedAt": "2026-12-07T14:32:02.788Z",
       "spark": [
+        0,
         0,
         0,
         0,

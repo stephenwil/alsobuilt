@@ -9,7 +9,7 @@ license: MIT
 stage: Proto
 stack: Python + Whisper + Piper
 region: Global
-stars: 241
+stars: 242
 traits:
   - voice
   - cli

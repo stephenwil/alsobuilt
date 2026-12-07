@@ -9,7 +9,7 @@ license: MIT
 stage: Prod
 stack: Go + Docker
 region: US
-stars: 35015
+stars: 35045
 traits:
   - mcp
   - cli

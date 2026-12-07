@@ -9,7 +9,7 @@ license: Apache-2
 stage: Prod
 stack: TypeScript + Playwright
 region: US
-stars: 40592
+stars: 40650
 traits:
   - mcp
   - browser
