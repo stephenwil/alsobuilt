@@ -9,7 +9,7 @@ license: Apache-2
 stage: Beta
 stack: Python + Neo4j
 region: US
-stars: 33372
+stars: 33394
 traits:
   - multi-agent
   - python
