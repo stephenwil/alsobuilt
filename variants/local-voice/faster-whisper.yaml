@@ -9,7 +9,7 @@ license: MIT
 stage: Prod
 stack: Python + CTranslate2
 region: EU
-stars: 27344
+stars: 27377
 traits:
   - voice
   - local-first

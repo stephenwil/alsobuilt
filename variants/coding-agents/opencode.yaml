@@ -9,7 +9,7 @@ license: MIT
 stage: Prod
 stack: TypeScript + Bun + TUI
 region: Global
-stars: 231793
+stars: 232021
 traits:
   - cli
   - typescript

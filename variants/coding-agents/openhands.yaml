@@ -9,7 +9,7 @@ license: MIT
 stage: Prod
 stack: Python + Docker + React
 region: Global
-stars: 95142
+stars: 95227
 traits:
   - multi-agent
   - self-hosted

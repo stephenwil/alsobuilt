@@ -9,7 +9,7 @@ license: MIT
 stage: Prod
 stack: Python + TypeScript
 region: US
-stars: 45997
+stars: 46042
 traits:
   - multi-agent
   - python
