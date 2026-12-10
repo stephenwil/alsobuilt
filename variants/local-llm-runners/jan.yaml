@@ -9,7 +9,7 @@ license: AGPL
 stage: Prod
 stack: Rust + Tauri + TypeScript
 region: Global
-stars: 46556
+stars: 46583
 traits:
   - local-first
   - rust

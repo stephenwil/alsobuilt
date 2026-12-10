@@ -9,7 +9,7 @@ license: Apache-2
 stage: Prod
 stack: Rust + Async Embedded
 region: Global
-stars: 10204
+stars: 10211
 traits:
   - hardware
   - rust

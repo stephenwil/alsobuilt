@@ -9,7 +9,7 @@ license: Apache-2
 stage: Beta
 stack: Rust + Candle + Python
 region: Global
-stars: 1352
+stars: 1351
 traits:
   - rust
   - local-first

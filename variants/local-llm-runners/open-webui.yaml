@@ -9,7 +9,7 @@ license: Source
 stage: Prod
 stack: Svelte + Python + FastAPI + Docker
 region: Global
-stars: 160642
+stars: 160744
 traits:
   - self-hosted
   - local-first
