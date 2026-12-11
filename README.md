@@ -40,7 +40,7 @@ npm run preview
 
 ## Contributing a Project
 
-**Option A (Fastest — No YAML):** Open a [Project Submission Issue](https://github.com/stephenwil/alsobuilt/issues/new?template=submit-project.yml) with your GitHub repo URL and/or App Store / Google Play link. Our Action validates it (GitHub API, Apple's public lookup API) and opens the PR automatically. Google Play has no official public API, so Play-only submissions use the details you type into the form.
+**Option A (Fastest — No YAML):** Use [List my project](https://alsobuilt.pages.dev/?mode=list) on the site: paste a GitHub, App Store or Google Play link, check the auto-filled details, see the closest existing entries, then submit. Links that are already listed are caught before you submit. Or open a [Project Submission Issue](https://github.com/stephenwil/alsobuilt/issues/new?template=submit-project.yml) with your GitHub repo URL and/or App Store / Google Play link. Our Action validates it (GitHub API, Apple's public lookup API) and opens the PR automatically. Google Play has no official public API, so Play-only submissions use the details you type into the form.
 
 **Option B (Direct PR):** Add one YAML file under `variants/<category>/<slug>.yaml` matching `schema/variant.schema.json`, then verify locally:
 

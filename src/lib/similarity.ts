@@ -252,17 +252,13 @@ export function buildCollisionReceipt(ranked: RankedVariant[], activeTraits: Set
   return `Tested my idea on AlsoBuilt: ${top.overlap}% overlap with ${top.variant.name}${wedgePart} · ${SITE_URL}`;
 }
 
-/** Which YAML key a pasted link belongs under: GitHub repo, App Store or Google Play. */
-function linkKey(url: string): 'repo' | 'appStore' | 'playStore' {
-  if (/^https:\/\/apps\.apple\.com\//i.test(url)) return 'appStore';
-  if (/^https:\/\/play\.google\.com\//i.test(url)) return 'playStore';
-  return 'repo';
-}
-
 export function buildVariantYaml(input: {
   name: string;
   category: string;
-  repo: string;
+  repo?: string;
+  appStore?: string;
+  playStore?: string;
+  price?: string;
   tagline: string;
   arch: string;
   model: string;
@@ -275,18 +271,21 @@ export function buildVariantYaml(input: {
     input.name
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '') || 'my-variant';
+      .replace(/^-|-$/g, '') || 'my-project';
   const traitLines = (input.traits.length ? input.traits : ['local-first']).map((t) => `  - ${t}`).join('\n');
+  const links = (['repo', 'appStore', 'playStore'] as const)
+    .filter((k) => input[k])
+    .map((k) => `${k}: ${input[k]}\n`)
+    .join('');
   const yaml = `slug: ${slug}
 category: ${input.category}
-name: ${input.name}
-${linkKey(input.repo)}: ${input.repo}
-tagline: "${input.tagline.replace(/"/g, '\\"')}"
+name: ${JSON.stringify(input.name)}
+${links}${input.price ? `price: ${input.price}\n` : ''}tagline: ${JSON.stringify(input.tagline)}
 arch: ${input.arch}
 model: ${input.model}
 license: ${input.license}
 stage: ${input.stage}
-stack: ${input.stack}
+stack: ${JSON.stringify(input.stack)}
 traits:
 ${traitLines}
 `;

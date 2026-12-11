@@ -2,10 +2,10 @@
   import { onMount } from 'svelte';
   import { platformLabel, popularityLabel, primaryLink, primaryLinkTitle, primaryUrl, sourceLinks } from '../lib/links';
   import type { CatalogIndex, PulseSummary, Variant } from '../lib/types';
+  import ListProject from './ListProject.svelte';
   import {
     ALL_TRAITS,
     buildCollisionReceipt,
-    buildVariantYaml,
     computeUserCoords,
     detectTraits,
     getScaleTier,
@@ -13,7 +13,6 @@
     rankVariants,
     type SortMode
   } from '../lib/similarity';
-  import { SITE_URL } from '../lib/site';
   import { bucketReferrer, trackEvent } from '../lib/analytics';
 
   interface Props {
@@ -51,7 +50,8 @@
   let facetSize = $state<'indie' | 'mid' | 'major' | null>(null);
   let pinnedSlugs = $state<string[]>([]);
   let selectedSlug = $state<string | null>(null);
-  let showPrDrawer = $state<boolean>(false);
+  let heroMode = $state<'check' | 'list'>('check');
+  let heroEl: HTMLElement | undefined = $state();
   let toast = $state<string>('');
   let urlHydrated = $state<boolean>(false);
 
@@ -60,14 +60,6 @@
   let d1Bookmark = $state<string>('');
   let myStealthCategories = $state<string[]>([]);
   let stealthBusy = $state<boolean>(false);
-
-  // PR Builder inputs
-  let prName = $state<string>('my-ai-variant');
-  let prCategory = $state<string>('ai-memory');
-  let prRepo = $state<string>('https://github.com/you/my-ai-variant');
-  let prStack = $state<string>('TypeScript + SQLite');
-  let prArch = $state<string>('Desktop');
-  let prLicense = $state<string>('MIT');
 
   let autoTraits = $derived(detectTraits(ideaText));
   let activeTraits = $derived.by(() => {
@@ -126,26 +118,10 @@
     selectedSlug ? (catalog.variants.find((v) => v.slug === selectedSlug) ?? null) : null
   );
 
-  const NON_AI_CATEGORIES = new Set(['hardware-embedded', 'gamedev-retro', 'devtools-infra']);
-
-  let prGenerated = $derived(
-    buildVariantYaml({
-      name: prName || 'my-variant',
-      category: prCategory,
-      repo: prRepo || 'https://github.com/you/my-variant',
-      tagline: ideaText.trim() || 'Describe what makes this project distinct',
-      arch: prArch,
-      model: NON_AI_CATEGORIES.has(prCategory)
-        ? 'Standalone'
-        : activeTraits.has('local-first')
-          ? 'Local LLM'
-          : 'Hybrid',
-      license: prLicense,
-      stage: 'Proto',
-      stack: prStack || 'TypeScript',
-      traits: [...activeTraits]
-    })
-  );
+  function openListMode() {
+    heroMode = 'list';
+    heroEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   function showToast(msg: string) {
     toast = msg;
@@ -333,6 +309,7 @@
     const urlCat = params.get('cat');
     const urlView = params.get('view');
     const urlSort = params.get('sort');
+    if (params.get('mode') === 'list') heroMode = 'list';
 
     if (urlIdea) {
       ideaText = urlIdea.slice(0, 300);
@@ -368,6 +345,7 @@
   $effect(() => {
     if (!urlHydrated || typeof window === 'undefined') return;
     const params = new URLSearchParams();
+    if (heroMode === 'list') params.set('mode', 'list');
     if (ideaText.trim()) params.set('idea', ideaText.trim());
     if (activeCategory !== 'all') params.set('cat', activeCategory);
     if (viewMode !== 'table') params.set('view', viewMode);
@@ -398,12 +376,41 @@
 <div class="flex flex-col gap-5">
   <!-- HERO: Developer-First Landing + Idea Checker -->
   <section
-    class="rounded-2xl bg-[var(--card)] bg-[radial-gradient(ellipse_at_top_left,rgba(99,102,241,0.16),transparent_60%)] border border-[var(--primary)]/40 p-6 sm:p-8 flex flex-col gap-5"
+    bind:this={heroEl}
+    class="scroll-mt-4 rounded-2xl bg-[var(--card)] bg-[radial-gradient(ellipse_at_top_left,rgba(99,102,241,0.16),transparent_60%)] border border-[var(--primary)]/40 p-6 sm:p-8 flex flex-col gap-5"
   >
+    <!-- Two ways in: check an idea, or list something you've built -->
+    <div role="tablist" aria-label="What do you want to do?" class="inline-flex self-start p-1 rounded-xl bg-[var(--bg)] border border-[var(--border)]">
+      {#each [{ id: 'check', label: 'Check an idea' }, { id: 'list', label: 'List my project' }] as tab (tab.id)}
+        <button
+          type="button"
+          role="tab"
+          aria-selected={heroMode === tab.id}
+          onclick={() => (heroMode = tab.id as 'check' | 'list')}
+          class="px-4 py-1.5 rounded-lg text-sm font-medium cursor-pointer border-0 transition {heroMode === tab.id
+            ? 'bg-[var(--primary)] text-white'
+            : 'bg-transparent text-[var(--muted)] hover:text-[var(--fg)]'}"
+        >
+          {tab.label}
+        </button>
+      {/each}
+    </div>
+
+    {#if heroMode === 'list'}
+      <div class="flex flex-col gap-2 max-w-3xl">
+        <h1 class="m-0 text-2xl sm:text-4xl font-bold tracking-tight leading-[1.15] text-[var(--fg)]">
+          Built something? Put it on the map.
+        </h1>
+        <p class="m-0 text-sm sm:text-[15px] text-[var(--muted)] leading-relaxed max-w-2xl">
+          Open-source repos and App Store / Google Play apps are both welcome. Paste a link, check the details, and see which existing projects sit closest to yours before you submit.
+        </p>
+      </div>
+      <ListProject {catalog} />
+    {:else}
     <div class="flex flex-col gap-2.5 max-w-3xl">
       <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-[var(--secondary)]/90 border border-[var(--border)] font-mono text-[11px] text-[var(--muted)]">
         <span class="w-2 h-2 rounded-full bg-[var(--emerald)]"></span>
-        <span>Open-source build radar · {catalog.variants.length} repos · {catalog.categories.length} categories · {pulse.total} building privately</span>
+        <span>Open-source build radar · {catalog.variants.length} projects · {catalog.categories.length} categories · {pulse.total} building privately</span>
       </div>
 
       <h1 class="m-0 text-2xl sm:text-4xl font-bold tracking-tight leading-[1.15] text-[var(--fg)]">
@@ -613,6 +620,7 @@
         </div>
       </div>
     {/if}
+    {/if}
   </section>
 
   <!-- Category Strip + Private Builder Toggle -->
@@ -657,99 +665,13 @@
       </button>
       <button
         type="button"
-        onclick={() => (showPrDrawer = !showPrDrawer)}
+        onclick={() => openListMode()}
         class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-white text-xs font-medium cursor-pointer hover:opacity-90"
       >
-        {showPrDrawer ? 'Close Form' : '+ Add a Project'}
+        + List your project
       </button>
     </div>
   </div>
-
-  <!-- Pre-filled GitHub PR Builder & Issue Submitter Drawer -->
-  {#if showPrDrawer}
-    {@const badgeUrl = `https://img.shields.io/badge/AlsoBuilt-listed-6366f1?style=flat-square`}
-    {@const badgeTarget = `${SITE_URL}/?cat=${prCategory}`}
-    {@const badgeMarkdown = `[![Listed on AlsoBuilt](${badgeUrl})](${badgeTarget})`}
-    <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col gap-4">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="flex flex-col gap-2">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-              Add an Open-Source Project — creates <code>variants/{prCategory}/{prGenerated.slug}.yaml</code>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <input bind:value={prName} placeholder="Project name" class="h-8 px-2.5 rounded bg-[var(--bg)] border border-[var(--border)] text-xs" />
-            <select bind:value={prCategory} class="h-8 px-2 rounded bg-[var(--bg)] border border-[var(--border)] text-xs">
-              {#each catalog.categories as cat}
-                <option value={cat.slug}>{cat.name}</option>
-              {/each}
-            </select>
-          </div>
-          <input bind:value={prRepo} placeholder="GitHub, App Store or Google Play URL" class="h-8 px-2.5 rounded bg-[var(--bg)] border border-[var(--border)] text-xs" />
-          <div class="grid grid-cols-3 gap-2">
-            <input bind:value={prStack} placeholder="Stack" class="h-8 px-2.5 rounded bg-[var(--bg)] border border-[var(--border)] text-xs" />
-            <select bind:value={prArch} class="h-8 px-2 rounded bg-[var(--bg)] border border-[var(--border)] text-xs">
-              {#each ARCH_OPTIONS as a}<option value={a}>{a}</option>{/each}
-            </select>
-            <select bind:value={prLicense} class="h-8 px-2 rounded bg-[var(--bg)] border border-[var(--border)] text-xs">
-              {#each LICENSE_OPTIONS as l}<option value={l}>{l}</option>{/each}
-            </select>
-          </div>
-          <div class="flex gap-2 mt-1 flex-wrap">
-            <a
-              href="https://github.com/stephenwil/alsobuilt/issues/new?template=submit-project.yml"
-              target="_blank"
-              rel="noopener noreferrer"
-              onclick={() => trackEvent('submit_click', prCategory)}
-              class="px-3 py-1.5 rounded-lg bg-[var(--emerald)] text-white text-xs font-medium no-underline hover:opacity-90"
-              title="Paste a GitHub, App Store or Google Play URL — a GitHub Action fetches the details and opens the PR for you"
-            >
-              Submit via GitHub Issue (No YAML) ↗
-            </a>
-            <a
-              href={prGenerated.prUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onclick={() => trackEvent('submit_click', prCategory)}
-              class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-white text-xs font-medium no-underline hover:opacity-90"
-            >
-              Open PR on GitHub ↗
-            </a>
-            <button
-              type="button"
-              onclick={() => {
-                trackEvent('submit_click', prCategory);
-                copyText(prGenerated.yaml, 'Project YAML copied');
-              }}
-              class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-xs cursor-pointer hover:border-[var(--primary)]"
-            >
-              Copy YAML
-            </button>
-          </div>
-        </div>
-        <pre class="m-0 p-3 rounded-lg bg-[var(--bg)] border border-[var(--border)] font-mono text-[11px] overflow-x-auto">{prGenerated.yaml}</pre>
-      </div>
-
-      <!-- README Badge Strip -->
-      <div class="pt-3 border-t border-[var(--border)] flex items-center justify-between gap-3 flex-wrap">
-        <div class="flex items-center gap-2.5 flex-wrap min-w-0">
-          <span class="text-xs font-medium text-[var(--muted)]">Listed already? Add the README badge:</span>
-          <a href={badgeTarget} target="_blank" rel="noopener noreferrer" class="inline-flex items-center">
-            <img src={badgeUrl} alt="Listed on AlsoBuilt" height="20" class="rounded-sm" />
-          </a>
-          <code class="text-[11px] font-mono text-[var(--muted)] bg-[var(--bg)] border border-[var(--border)] rounded px-2 py-0.5 truncate max-w-md">{badgeMarkdown}</code>
-        </div>
-        <button
-          type="button"
-          onclick={() => copyText(badgeMarkdown, 'README badge Markdown copied!')}
-          class="px-2.5 py-1 rounded-md bg-[var(--secondary)] border border-[var(--border)] text-xs font-medium cursor-pointer hover:border-[var(--primary)] shrink-0"
-        >
-          Copy README Badge
-        </button>
-      </div>
-    </div>
-  {/if}
 
   <!-- Compact Inline Search, Filters & View Switcher -->
   <div class="flex items-center justify-between gap-2 flex-wrap">
