@@ -13,11 +13,12 @@ const {
   title,
   repoCount,
   categoryCount,
-  description = `See who's already building your idea, and list what you've built. Check a one-sentence pitch against ${repoCount ? `${repoCount}+` : '100+'} open-source projects and App Store / Google Play apps in ${categoryCount ?? 12} categories, spot what makes yours different, or add your own project.`
+  description = `Check your idea against ${repoCount ? `${repoCount}+` : '100+'} open-source projects and App Store / Google Play apps, see what makes yours different, or list what you've built.`
 } = Astro.props;
 
 const siteUrl = SITE_URL;
-const ogImage = `${siteUrl}/og-card.png`;
+// Bump ?v= when the card changes so link previews (X, Slack, LinkedIn…) fetch the new image.
+const ogImage = `${siteUrl}/og-card.png?v=2`;
 ---
 
 <!doctype html>
@@ -39,7 +40,7 @@ const ogImage = `${siteUrl}/og-card.png`;
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="AlsoBuilt — See who's already building your idea" />
+    <meta property="og:image:alt" content="AlsoBuilt — check your idea against existing projects and apps, or list your own" />
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />

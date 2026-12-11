@@ -8,7 +8,7 @@ const OUT_PATH = path.join(ROOT, 'public', 'og-card.png');
 const categories = loadCategories();
 const siteUrl = (process.env.SITE_URL || 'https://alsobuilt.pages.dev').replace(/\/+$/, '');
 const displayHost = siteUrl.replace(/^https?:\/\//, '');
-const pillText = `OPEN-SOURCE BUILD RADAR  ·  ${categories.length} CATEGORIES`;
+const pillText = `PROJECTS &amp; APPS  ·  ${categories.length} CATEGORIES`;
 
 // Subtle 40px background grid
 const gridLines = [];
@@ -57,7 +57,7 @@ const svg = `<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http:/
 
   <!-- Evergreen Category Pill -->
   <g transform="translate(56, 114)">
-    <rect x="0" y="0" width="332" height="30" rx="15" fill="#111827" stroke="#334155" stroke-width="1.2"/>
+    <rect x="0" y="0" width="290" height="30" rx="15" fill="#111827" stroke="#334155" stroke-width="1.2"/>
     <circle cx="17" cy="15" r="5" fill="#10b981"/>
     <text x="31" y="19.5" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11.5" font-weight="700" fill="#cbd5e1" letter-spacing="0.4">${pillText}</text>
   </g>
@@ -68,8 +68,8 @@ const svg = `<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http:/
   <text x="56" y="340" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="53" font-weight="700" fill="url(#accentTitle)" letter-spacing="-1.2">next idea.</text>
 
   <!-- Subtitle -->
-  <text x="56" y="388" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="20" fill="#94a3b8">Paste a one-sentence pitch to check open-source</text>
-  <text x="56" y="416" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="20" fill="#94a3b8">overlap, spot missing angles, or signal stealth work.</text>
+  <text x="56" y="388" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="20" fill="#94a3b8">Check your idea against open-source projects and</text>
+  <text x="56" y="416" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="20" fill="#94a3b8">App Store &amp; Google Play apps — or list your own.</text>
 
   <!-- Trait Chips -->
   <g transform="translate(56, 448)" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12.5" font-weight="600">
@@ -83,7 +83,7 @@ const svg = `<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http:/
     <text x="248" y="18.5" text-anchor="middle" fill="#34d399">hardware</text>
 
     <rect x="300" y="0" width="82" height="28" rx="14" fill="#064e3b" fill-opacity="0.35" stroke="#10b981" stroke-width="1.2"/>
-    <text x="341" y="18.5" text-anchor="middle" fill="#34d399">gamedev</text>
+    <text x="341" y="18.5" text-anchor="middle" fill="#34d399">ios-app</text>
 
     <rect x="390" y="0" width="96" height="28" rx="14" fill="#064e3b" fill-opacity="0.35" stroke="#10b981" stroke-width="1.2"/>
     <text x="438" y="18.5" text-anchor="middle" fill="#34d399">indie &lt;5k</text>
@@ -174,9 +174,9 @@ const svg = `<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http:/
 
   <!-- Footer Divider & Bar -->
   <line x1="56" y1="538" x2="1144" y2="538" stroke="#1e293b" stroke-width="1.2"/>
-  <text x="56" y="572" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="15" fill="#94a3b8">Git-First YAML Catalog   ·   MCP Server   ·   Cloudflare Pages + D1</text>
+  <text x="56" y="572" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="15" fill="#94a3b8">Check an idea   ·   List your project   ·   Free &amp; open source</text>
   <text x="1144" y="572" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="17" font-weight="700" fill="#f8fafc">${displayHost}</text>
 </svg>`;
 
 await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(OUT_PATH);
-console.log(`Generated ${OUT_PATH} (${pillText} · ${displayHost})`);
+console.log(`Generated ${OUT_PATH} (${pillText.replace("&amp;", "&")} · ${displayHost})`);
