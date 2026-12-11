@@ -9,7 +9,7 @@ license: MIT
 stage: Prod
 stack: C++ + CUDA + Metal + Vulkan
 region: Global
-stars: 138608
+stars: 138808
 traits:
   - local-first
   - cli

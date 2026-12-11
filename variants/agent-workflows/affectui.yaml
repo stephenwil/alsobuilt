@@ -9,7 +9,7 @@ license: MIT
 stage: Beta
 stack: TypeScript + React
 region: Global
-stars: 1224
+stars: 1253
 traits:
   - typescript
   - multi-agent
