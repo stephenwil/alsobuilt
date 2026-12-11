@@ -13,7 +13,7 @@ const {
   title,
   repoCount,
   categoryCount,
-  description = `Open-source idea collision radar for developers. Paste a one-sentence pitch to check overlap across ${repoCount ? `${repoCount}+` : '95+'} repos in ${categoryCount ?? 10} categories (AI, hardware, gamedev, devtools & indie builds), spot missing angles, or signal stealth work anonymously.`
+  description = `See who's already building your idea, and list what you've built. Check a one-sentence pitch against ${repoCount ? `${repoCount}+` : '100+'} open-source projects and App Store / Google Play apps in ${categoryCount ?? 12} categories, spot what makes yours different, or add your own project.`
 } = Astro.props;
 
 const siteUrl = SITE_URL;
@@ -59,7 +59,7 @@ const ogImage = `${siteUrl}/og-card.png`;
               also<span class="font-medium text-[var(--muted)]">built</span>
             </div>
             <div class="text-[11px] text-[var(--muted)] mt-0.5">
-              Parallel open-source builds &amp; idea collision radar
+              Check your idea against what's already built · list your own project or app
             </div>
           </div>
         </a>
