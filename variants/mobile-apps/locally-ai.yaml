@@ -1,0 +1,15 @@
+slug: locally-ai
+category: mobile-apps
+name: Locally AI
+appStore: https://apps.apple.com/app/id6741426692
+price: Free
+tagline: Free iPhone and iPad app from LM Studio that runs Llama, Gemma and Qwen offline on Apple MLX, no login
+arch: Mobile
+model: Local LLM
+license: Proprietary
+stage: Prod
+stack: iOS + Apple MLX
+traits:
+  - mobile
+  - local-first
+  - open-weights

@@ -8,12 +8,16 @@ export interface Variant {
   slug: string;
   category: string;
   name: string;
-  repo: string;
+  /** GitHub repo. Optional when the entry has an App Store or Google Play link instead. */
+  repo?: string;
+  appStore?: string;
+  playStore?: string;
+  price?: 'Free' | 'Freemium' | 'Paid' | 'Subscription';
   demo?: string;
   tagline: string;
   arch: 'Desktop' | 'CLI' | 'Web' | 'Browser' | 'SDK' | 'Mobile';
   model: 'Standalone' | 'Local LLM' | 'Hybrid' | 'Cloud API';
-  license: 'MIT' | 'Apache-2' | 'AGPL' | 'GPL-3' | 'BSD-3' | 'ISC' | 'Source';
+  license: 'MIT' | 'Apache-2' | 'AGPL' | 'GPL-3' | 'BSD-3' | 'ISC' | 'Source' | 'Proprietary';
   stage: 'Prod' | 'Beta' | 'Proto' | 'Lesson';
   lesson?: string;
   stack: string;

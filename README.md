@@ -6,7 +6,8 @@
 
 - **Collision Radar (`/`)** — Paste a one-sentence pitch to rank similar open-source repos by trait & keyword overlap, spot missing wedge traits, compare projects side-by-side, explore the 2D Constellation Map, or filter specifically to **Indie (`<5k ★`)** and **Lesson** builds.
 - **Anonymous Stealth Pulse (`/api/pulse`)** — Building privately and don't want to expose your repo? Toggle *"+ I'm Building Privately"* to anonymously increment the live monthly-deduplicated counter for your category (Cloudflare D1).
-- **Zero-YAML Submissions** — [Submit a GitHub repo via Issue Form](https://github.com/stephenwil/alsobuilt/issues/new?template=submit-project.yml) and GitHub Actions automatically fetches live stars/license and opens a validated catalog PR — or open a direct PR adding `variants/<category>/<slug>.yaml`.
+- **Zero-YAML Submissions** — [Submit a GitHub repo, App Store or Google Play app via Issue Form](https://github.com/stephenwil/alsobuilt/issues/new?template=submit-project.yml) and GitHub Actions automatically fetches what it can (GitHub stars/license, App Store name and description) and opens a validated catalog PR — or open a direct PR adding `variants/<category>/<slug>.yaml`.
+- **Mobile Apps** — Entries can link to the Apple App Store (`appStore`) and Google Play (`playStore`) as well as, or instead of, a GitHub repo (`repo`). At least one of the three is required. Closed-source apps use `license: Proprietary` and can set `price: Free | Freemium | Paid | Subscription`.
 - **MCP Server (`npx -y alsobuilt-mcp`)** — Zero-dependency stdio MCP server so Claude Code, Cursor, or Codex can check AlsoBuilt before scaffolding a new repo (`claude mcp add alsobuilt -- npx -y alsobuilt-mcp`). See [mcp/README.md](./mcp/README.md).
 - **Open JSON Feed (`/index.json`)** — Static, CORS-enabled catalog compiled at build time from `variants/**/*.yaml` with nightly GitHub star refreshes and automatic deploys.
 
@@ -39,7 +40,7 @@ npm run preview
 
 ## Contributing a Project
 
-**Option A (Fastest — No YAML):** Open a [Project Submission Issue](https://github.com/stephenwil/alsobuilt/issues/new?template=submit-project.yml) with your GitHub repo URL. Our Action validates it against the GitHub API and opens the PR automatically.
+**Option A (Fastest — No YAML):** Open a [Project Submission Issue](https://github.com/stephenwil/alsobuilt/issues/new?template=submit-project.yml) with your GitHub repo URL and/or App Store / Google Play link. Our Action validates it (GitHub API, Apple's public lookup API) and opens the PR automatically. Google Play has no official public API, so Play-only submissions use the details you type into the form.
 
 **Option B (Direct PR):** Add one YAML file under `variants/<category>/<slug>.yaml` matching `schema/variant.schema.json`, then verify locally:
 

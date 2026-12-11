@@ -1,0 +1,17 @@
+slug: enchanted
+category: mobile-apps
+name: Enchanted
+repo: https://github.com/gluonfield/enchanted
+appStore: https://apps.apple.com/app/id6474268307
+price: Free
+tagline: Open-source iOS and macOS chat client for self-hosted models served by Ollama
+arch: Mobile
+model: Local LLM
+license: Apache-2
+stage: Prod
+stack: Swift + SwiftUI
+stars: 6032
+traits:
+  - mobile
+  - self-hosted
+  - open-weights

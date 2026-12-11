@@ -1,0 +1,15 @@
+slug: private-llm
+category: mobile-apps
+name: Private LLM
+appStore: https://apps.apple.com/app/id6448106860
+price: Paid
+tagline: Paid, closed-source iPhone and iPad assistant that runs quantized open-weights LLMs fully on device
+arch: Mobile
+model: Local LLM
+license: Proprietary
+stage: Prod
+stack: iOS + iPadOS
+traits:
+  - mobile
+  - local-first
+  - open-weights

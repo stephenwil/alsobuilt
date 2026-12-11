@@ -111,6 +111,26 @@ function parseIssueForm(body) {
   return out;
 }
 
+const ALLOWED_PRICE = new Set(['Free', 'Freemium', 'Paid', 'Subscription']);
+
+export function parseAppStoreUrl(raw) {
+  const m = String(raw || '').match(/https?:\/\/apps\.apple\.com\/[^\s]*?id(\d{5,})/i);
+  if (!m) {
+    if (String(raw || '').trim()) throw new Error(`"${raw}" is not an App Store URL. Expected https://apps.apple.com/.../id123456789.`);
+    return null;
+  }
+  return { id: m[1], url: `https://apps.apple.com/app/id${m[1]}` };
+}
+
+export function parsePlayStoreUrl(raw) {
+  const m = String(raw || '').match(/https?:\/\/play\.google\.com\/store\/apps\/details\?(?:[^\s#]*&)?id=([A-Za-z0-9_.]+)/i);
+  if (!m) {
+    if (String(raw || '').trim()) throw new Error(`"${raw}" is not a Google Play URL. Expected https://play.google.com/store/apps/details?id=com.example.app.`);
+    return null;
+  }
+  return { id: m[1], url: `https://play.google.com/store/apps/details?id=${m[1]}` };
+}
+
 function mapLicense(spdx) {
   const s = (spdx || '').toUpperCase();
   if (s.startsWith('MIT')) return 'MIT';
@@ -150,13 +170,21 @@ async function main() {
   }
 
   const fields = parseIssueForm(issueBody);
-  const rawRepo = fields['github repository url'] || '';
+  const rawRepo = (fields['github repository url (optional)'] || fields['github repository url'] || '').trim();
+  const rawAppStore = (fields['app store url (optional)'] || '').trim();
+  const rawPlayStore = (fields['google play url (optional)'] || '').trim();
+  const rawPrice = (fields['pricing (apps only, optional)'] || '').trim();
+
   const match = rawRepo.match(/https?:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/i);
-  if (!match) {
+  if (rawRepo && !match) {
     throw new Error(`Could not find a valid GitHub repository URL in "${rawRepo}". Expected https://github.com/owner/repo.`);
   }
-  const owner = match[1];
-  const repoName = match[2].replace(/\.git$/i, '');
+  const appStore = parseAppStoreUrl(rawAppStore);
+  const playStore = parsePlayStoreUrl(rawPlayStore);
+  if (!match && !appStore && !playStore) {
+    throw new Error('Please provide at least one of: a GitHub repository URL, an App Store URL, or a Google Play URL.');
+  }
+  const price = ALLOWED_PRICE.has(rawPrice) ? rawPrice : undefined;
 
   let category = (fields['category'] || '').trim();
   const arch = (fields['architecture / form factor'] || '').trim();
@@ -210,16 +238,35 @@ async function main() {
     headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   }
 
-  const res = await fetch(`https://api.github.com/repos/${owner}/${repoName}`, { headers });
-  if (!res.ok) {
-    throw new Error(`GitHub API returned ${res.status} for ${owner}/${repoName}. Make sure the repository is public.`);
-  }
-  const repo = await res.json();
-  if (repo.private) {
-    throw new Error(`Repository ${repo.full_name} is private and cannot be added to the public catalog.`);
+  let repo = null;
+  if (match) {
+    const owner = match[1];
+    const repoName = match[2].replace(/\.git$/i, '');
+    const res = await fetch(`https://api.github.com/repos/${owner}/${repoName}`, { headers });
+    if (!res.ok) {
+      throw new Error(`GitHub API returned ${res.status} for ${owner}/${repoName}. Make sure the repository is public.`);
+    }
+    repo = await res.json();
+    if (repo.private) {
+      throw new Error(`Repository ${repo.full_name} is private and cannot be added to the public catalog.`);
+    }
   }
 
-  const slug = slugify(repo.name);
+  // App Store metadata via Apple's public lookup API (Google Play has no official public API)
+  let appInfo = null;
+  if (appStore) {
+    const res = await fetch(`https://itunes.apple.com/lookup?id=${appStore.id}`);
+    if (res.ok) {
+      const data = await res.json();
+      appInfo = data?.results?.[0] ?? null;
+    }
+    if (!appInfo && !repo) {
+      throw new Error(`Could not find App Store app ${appStore.id}. Check the App Store URL.`);
+    }
+  }
+
+  const baseName = repo?.name || appInfo?.trackName || fields['project display name (optional)'] || process.env.ISSUE_TITLE?.replace(/^\[submit\]:?\s*/i, '') || playStore?.id || '';
+  const slug = slugify(baseName);
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
     throw new Error(`Derived slug "${slug}" is invalid.`);
   }
@@ -232,9 +279,12 @@ async function main() {
     for (const file of fs.readdirSync(dirPath)) {
       if (!file.endsWith('.yaml')) continue;
       const existing = yaml.load(fs.readFileSync(path.join(dirPath, file), 'utf8'));
+      const norm = (u) => String(u || '').toLowerCase().replace(/\/+$/, '');
       if (
         existing?.slug === slug ||
-        String(existing?.repo || '').toLowerCase().replace(/\/+$/, '') === repo.html_url.toLowerCase()
+        (repo && norm(existing?.repo) === norm(repo.html_url)) ||
+        (appStore && String(existing?.appStore || '').includes(`id${appStore.id}`)) ||
+        (playStore && String(existing?.playStore || '').includes(`id=${playStore.id}`))
       ) {
         throw new Error(`Project is already listed in variants/${dir}/${file}.`);
       }
@@ -244,21 +294,25 @@ async function main() {
   const displayName = resolveDisplayName(
     fields['project display name (optional)'],
     process.env.ISSUE_TITLE || '',
-    repo.name
+    repo?.name || appInfo?.trackName || baseName
   );
 
-  let tagline = (fields['one-line tagline (optional)'] || repo.description || '').replace(/\s+/g, ' ').trim();
+  const appDescription = String(appInfo?.description || '').split(/\r?\n/)[0];
+  let tagline = (fields['one-line tagline (optional)'] || repo?.description || appDescription || '').replace(/\s+/g, ' ').trim();
   if (tagline.length < 12) {
-    tagline = `${displayName} — open-source ${category.replace(/-/g, ' ')} project (${repo.language || 'Open Source'})`;
+    tagline = repo
+      ? `${displayName} — open-source ${category.replace(/-/g, ' ')} project (${repo.language || 'Open Source'})`
+      : `${displayName} — ${category.replace(/-/g, ' ')} app${appInfo?.primaryGenreName ? ` (${appInfo.primaryGenreName})` : ''}`;
   }
   if (tagline.length > 180) {
     tagline = `${tagline.slice(0, 177).trimEnd()}...`;
   }
 
-  const stack = (fields['primary stack (optional)'] || repo.language || 'Open Source').trim().slice(0, 80);
-  const rawSpdx = repo.license?.spdx_id || '';
+  const platforms = [appStore && 'iOS', playStore && 'Android'].filter(Boolean).join(' + ');
+  const stack = (fields['primary stack (optional)'] || repo?.language || platforms || 'Open Source').trim().slice(0, 80);
+  const rawSpdx = repo?.license?.spdx_id || '';
   const licenseDetected = Boolean(rawSpdx && rawSpdx.toUpperCase() !== 'NOASSERTION');
-  const license = mapLicense(rawSpdx);
+  const license = repo ? mapLicense(rawSpdx) : 'Proprietary';
 
   // Respect submitter-provided traits; only run prose keyword fallback when left blank
   const traitSet = new Set();
@@ -273,19 +327,19 @@ async function main() {
   const hasManualTraits = traitSet.size > 0;
 
   // High-confidence structural signals (exact GitHub primary language / form factor / runtime)
-  const primaryLang = String(repo.language || '').toLowerCase();
+  const primaryLang = String(repo?.language || '').toLowerCase();
   if (primaryLang === 'typescript') traitSet.add('typescript');
   if (primaryLang === 'rust') traitSet.add('rust');
   if (primaryLang === 'python') traitSet.add('python');
   if (arch === 'CLI') traitSet.add('cli');
   if (arch === 'Browser') traitSet.add('browser');
-  if (arch === 'Mobile') traitSet.add('mobile');
+  if (arch === 'Mobile' || appStore || playStore) traitSet.add('mobile');
   if (model === 'Local LLM') traitSet.add('local-first');
   if (category === 'mcp-tooling') traitSet.add('mcp');
   if (category === 'local-voice') traitSet.add('voice');
 
   if (!hasManualTraits) {
-    const hay = `${repo.name} ${tagline} ${stack} ${(repo.topics || []).join(' ')} ${repo.language || ''}`;
+    const hay = `${baseName} ${tagline} ${stack} ${(repo?.topics || []).join(' ')} ${repo?.language || ''} ${(appInfo?.genres || []).join(' ')}`;
     for (const [trait, rx] of Object.entries(TRAIT_KEYWORDS)) {
       if (rx.test(hay)) traitSet.add(trait);
     }
@@ -306,7 +360,10 @@ async function main() {
     slug,
     category,
     name: displayName,
-    repo: repo.html_url,
+    ...(repo ? { repo: repo.html_url } : {}),
+    ...(appStore ? { appStore: appStore.url } : {}),
+    ...(playStore ? { playStore: playStore.url } : {}),
+    ...(price ? { price } : {}),
     tagline,
     arch,
     model,
@@ -317,7 +374,7 @@ async function main() {
       : {}),
     stack,
     region: 'Global',
-    stars: Number(repo.stargazers_count || 0),
+    stars: Number(repo?.stargazers_count || 0),
     traits,
     x,
     y
@@ -347,7 +404,7 @@ async function main() {
         `project_name=${entry.name}`,
         `stars=${entry.stars}`,
         `category=${category}`,
-        `repo_url=${entry.repo}`,
+        `repo_url=${entry.repo || entry.appStore || entry.playStore}`,
         `license=${entry.license}`,
         `license_detected=${licenseDetected ? 'true' : 'false'}`,
         `new_category_created=${newCategoryEntry ? 'true' : 'false'}`,

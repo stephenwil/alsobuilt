@@ -47,3 +47,7 @@
 - slug: music-synthesis
   name: Music Synthesis
   description: Browser and standalone synthesizers, generative music studios, and sound design tools
+
+- slug: mobile-apps
+  name: Mobile Apps
+  description: Indie and AI-powered apps on the App Store and Google Play, open-source or not

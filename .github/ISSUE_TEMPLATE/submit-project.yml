@@ -1,22 +1,45 @@
-name: Submit an Open-Source Project
-description: Paste a GitHub repo URL and we'll automatically fetch live stars/license and open a catalog PR for you.
+name: Submit a Project or App
+description: Paste a GitHub repo, App Store or Google Play URL and we'll fetch what we can and open a catalog PR for you.
 title: "[Submit]: "
 labels: ["project-submission"]
 body:
   - type: markdown
     attributes:
       value: |
-        Want to add your indie build or an open-source project to **AlsoBuilt** without hand-editing YAML?
-        Fill in the fields below — our GitHub Action will fetch live stars & metadata from GitHub and open a ready-to-merge PR automatically.
+        Want to add your indie build, an open-source project or a mobile app to **AlsoBuilt** without hand-editing YAML?
+        Give at least one of: a GitHub repo, an App Store link or a Google Play link. Our GitHub Action fetches live metadata (GitHub stars/license, App Store name & description) and opens a ready-to-merge PR automatically.
 
   - type: input
     id: repo
     attributes:
-      label: GitHub Repository URL
-      description: Public GitHub repository URL (`https://github.com/owner/repo`).
+      label: GitHub Repository URL (optional)
+      description: Public GitHub repository URL (`https://github.com/owner/repo`). Optional for closed-source apps, as long as you give a store link below.
       placeholder: https://github.com/owner/my-open-source-tool
-    validations:
-      required: true
+
+  - type: input
+    id: app_store
+    attributes:
+      label: App Store URL (optional)
+      description: Apple App Store listing (`https://apps.apple.com/.../id123456789`).
+      placeholder: https://apps.apple.com/us/app/my-app/id123456789
+
+  - type: input
+    id: play_store
+    attributes:
+      label: Google Play URL (optional)
+      description: Google Play listing (`https://play.google.com/store/apps/details?id=com.example.app`).
+      placeholder: https://play.google.com/store/apps/details?id=com.example.app
+
+  - type: dropdown
+    id: price
+    attributes:
+      label: Pricing (apps only, optional)
+      options:
+        - Not applicable
+        - Free
+        - Freemium
+        - Paid
+        - Subscription
 
   - type: input
     id: display_name
@@ -41,6 +64,7 @@ body:
         - gamedev-retro
         - devtools-infra
         - music-synthesis
+        - mobile-apps
         - other (suggest a new category below)
     validations:
       required: true
@@ -94,14 +118,14 @@ body:
     id: tagline
     attributes:
       label: One-line Tagline (optional)
-      description: Leave blank to auto-use the GitHub repository description (12–180 chars).
+      description: Leave blank to auto-use the GitHub repo or App Store description (12–180 chars).
       placeholder: Interactive 3D CAN bus explorer or local-first fantasy console dev kit
 
   - type: input
     id: stack
     attributes:
       label: Primary Stack (optional)
-      description: Leave blank to infer from the GitHub primary language.
+      description: Leave blank to infer from the GitHub primary language (or the store platform for apps).
       placeholder: TypeScript + Three.js + WebGL
 
   - type: input

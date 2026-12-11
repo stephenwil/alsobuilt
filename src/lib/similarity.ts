@@ -252,6 +252,13 @@ export function buildCollisionReceipt(ranked: RankedVariant[], activeTraits: Set
   return `Tested my idea on AlsoBuilt: ${top.overlap}% overlap with ${top.variant.name}${wedgePart} · ${SITE_URL}`;
 }
 
+/** Which YAML key a pasted link belongs under: GitHub repo, App Store or Google Play. */
+function linkKey(url: string): 'repo' | 'appStore' | 'playStore' {
+  if (/^https:\/\/apps\.apple\.com\//i.test(url)) return 'appStore';
+  if (/^https:\/\/play\.google\.com\//i.test(url)) return 'playStore';
+  return 'repo';
+}
+
 export function buildVariantYaml(input: {
   name: string;
   category: string;
@@ -273,7 +280,7 @@ export function buildVariantYaml(input: {
   const yaml = `slug: ${slug}
 category: ${input.category}
 name: ${input.name}
-repo: ${input.repo}
+${linkKey(input.repo)}: ${input.repo}
 tagline: "${input.tagline.replace(/"/g, '\\"')}"
 arch: ${input.arch}
 model: ${input.model}

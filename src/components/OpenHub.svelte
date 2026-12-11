@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { platformLabel, popularityLabel, primaryLink, primaryLinkTitle, primaryUrl, sourceLinks } from '../lib/links';
   import type { CatalogIndex, PulseSummary, Variant } from '../lib/types';
   import {
     ALL_TRAITS,
@@ -214,7 +215,8 @@
     if (target?.closest('a, button, input, select, textarea')) return;
     if (typeof window !== 'undefined' && window.getSelection()?.toString().trim()) return;
     trackEvent('repo_click', v.category);
-    window.open(v.repo, '_blank', 'noopener,noreferrer');
+    const url = primaryLink(v)?.href;
+    if (url) window.open(url, '_blank', 'noopener,noreferrer');
   }
 
   async function fetchPulse() {
@@ -378,7 +380,7 @@
   });
 
   const ARCH_OPTIONS = ['Desktop', 'CLI', 'Web', 'SDK', 'Browser', 'Mobile'];
-  const LICENSE_OPTIONS = ['MIT', 'Apache-2', 'AGPL', 'GPL-3', 'BSD-3', 'ISC', 'Source'];
+  const LICENSE_OPTIONS = ['MIT', 'Apache-2', 'AGPL', 'GPL-3', 'BSD-3', 'ISC', 'Source', 'Proprietary'];
   const STAGE_OPTIONS = ['Prod', 'Beta', 'Proto', 'Lesson'];
   const SIZE_OPTIONS: Array<{ id: 'indie' | 'mid' | 'major'; label: string }> = [
     { id: 'indie', label: 'Indie (<5k ★)' },
@@ -684,7 +686,7 @@
               {/each}
             </select>
           </div>
-          <input bind:value={prRepo} placeholder="https://github.com/..." class="h-8 px-2.5 rounded bg-[var(--bg)] border border-[var(--border)] text-xs" />
+          <input bind:value={prRepo} placeholder="GitHub, App Store or Google Play URL" class="h-8 px-2.5 rounded bg-[var(--bg)] border border-[var(--border)] text-xs" />
           <div class="grid grid-cols-3 gap-2">
             <input bind:value={prStack} placeholder="Stack" class="h-8 px-2.5 rounded bg-[var(--bg)] border border-[var(--border)] text-xs" />
             <select bind:value={prArch} class="h-8 px-2 rounded bg-[var(--bg)] border border-[var(--border)] text-xs">
@@ -701,7 +703,7 @@
               rel="noopener noreferrer"
               onclick={() => trackEvent('submit_click', prCategory)}
               class="px-3 py-1.5 rounded-lg bg-[var(--emerald)] text-white text-xs font-medium no-underline hover:opacity-90"
-              title="Paste just a GitHub URL — a GitHub Action fetches live stars and opens the PR for you"
+              title="Paste a GitHub, App Store or Google Play URL — a GitHub Action fetches the details and opens the PR for you"
             >
               Submit via GitHub Issue (No YAML) ↗
             </a>
@@ -959,12 +961,12 @@
                 <td class="py-3 px-3">
                   <div class="flex items-center gap-2 flex-wrap">
                     <a
-                      href={v.repo}
+                      href={primaryUrl(v)}
                       target="_blank"
                       rel="noopener noreferrer"
                       onclick={() => trackEvent('repo_click', v.category)}
                       class="inline-flex items-center gap-1 font-mono font-semibold text-xs text-[var(--fg)] no-underline group-hover:text-[var(--primary)] group-hover:underline"
-                      title="Open GitHub repository"
+                      title={primaryLinkTitle(v)}
                     >
                       {v.name}<span class="text-[var(--muted)] group-hover:text-[var(--primary)] transition-colors" aria-hidden="true">↗</span>
                     </a>
@@ -980,6 +982,11 @@
                     {/if}
                     <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] font-mono text-[10px] text-[var(--muted)]">{v.arch}</span>
                     <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] font-mono text-[10px] text-[var(--muted)]">{v.license}</span>
+                    {#if platformLabel(v)}
+                      <span class="px-1.5 py-0.5 rounded font-mono text-[10px] bg-[var(--blue)]/15 text-[var(--blue)] border border-[var(--blue)]/30" title="Available on the app stores">
+                        {platformLabel(v)}{v.price ? ` · ${v.price}` : ''}
+                      </span>
+                    {/if}
                     <span class="font-mono text-[10px] text-[var(--muted)] hidden sm:inline">{v.stack}</span>
                   </div>
                   <div class="text-xs text-[var(--muted)] mt-0.5">{v.tagline}</div>
@@ -1014,7 +1021,7 @@
                 <td class="py-3 px-3 font-mono text-[11px]">
                   <div class="flex items-center gap-1.5 whitespace-nowrap">
                     <span class="{scale.id === 'indie' ? 'text-[var(--primary)] font-semibold' : 'text-[var(--fg)]'}">{scale.label}</span>
-                    <span class="text-[var(--muted)]">· ★ {v.stars >= 1000 ? `${(v.stars / 1000).toFixed(1)}k` : v.stars}</span>
+                    <span class="text-[var(--muted)]">· {popularityLabel(v)}</span>
                   </div>
                   {#if stealthHere > 0}
                     <div
@@ -1057,16 +1064,18 @@
                         {v.traits.includes('gamedev') ? 'Play ↗' : 'Demo ↗'}
                       </a>
                     {/if}
-                    <a
-                      href={v.repo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onclick={() => trackEvent('repo_click', v.category)}
-                      class="px-2 py-1 rounded-md bg-[var(--secondary)] border border-[var(--border)] text-[11px] font-medium text-[var(--fg)] group-hover:border-[var(--primary)] group-hover:text-[var(--primary)] hover:bg-[var(--primary)]/10 no-underline transition-colors"
-                      title="Open GitHub repository"
-                    >
-                      GitHub ↗
-                    </a>
+                    {#each sourceLinks(v) as link (link.kind)}
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onclick={() => trackEvent('repo_click', v.category)}
+                        class="px-2 py-1 rounded-md bg-[var(--secondary)] border border-[var(--border)] text-[11px] font-medium text-[var(--fg)] group-hover:border-[var(--primary)] group-hover:text-[var(--primary)] hover:bg-[var(--primary)]/10 no-underline transition-colors"
+                        title={link.title}
+                      >
+                        {link.label} ↗
+                      </a>
+                    {/each}
                   </div>
                 </td>
               </tr>
@@ -1139,12 +1148,12 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
               <a
-                href={selectedVariant.repo}
+                href={primaryUrl(selectedVariant)}
                 target="_blank"
                 rel="noopener noreferrer"
                 onclick={() => trackEvent('repo_click', selectedVariant.category)}
                 class="inline-flex items-center gap-1 font-mono font-bold text-xs text-[var(--fg)] no-underline hover:text-[var(--primary)] hover:underline"
-                title="Open GitHub repository"
+                title={primaryLinkTitle(selectedVariant)}
               >
                 {selectedVariant.name}<span class="text-[var(--muted)]" aria-hidden="true">↗</span>
               </a>
@@ -1173,16 +1182,18 @@
                 {selectedVariant.traits.includes('gamedev') ? 'Play ↗' : 'Demo ↗'}
               </a>
             {/if}
-            <a
-              href={selectedVariant.repo}
-              target="_blank"
-              rel="noopener noreferrer"
-              onclick={() => trackEvent('repo_click', selectedVariant.category)}
-              class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-medium text-[var(--fg)] no-underline hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
-              title="Open GitHub repository"
-            >
-              GitHub ↗
-            </a>
+            {#each sourceLinks(selectedVariant) as link (link.kind)}
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick={() => trackEvent('repo_click', selectedVariant.category)}
+                class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-medium text-[var(--fg)] no-underline hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
+                title={link.title}
+              >
+                {link.label} ↗
+              </a>
+            {/each}
           </div>
         </div>
       {/if}
@@ -1204,12 +1215,12 @@
             <div>
               <div class="flex items-center gap-1.5 flex-wrap">
                 <a
-                  href={v.repo}
+                  href={primaryUrl(v)}
                   target="_blank"
                   rel="noopener noreferrer"
                   onclick={() => trackEvent('repo_click', v.category)}
                   class="inline-flex items-center gap-1 font-mono font-semibold text-sm text-[var(--fg)] no-underline group-hover:text-[var(--primary)] group-hover:underline"
-                  title="Open GitHub repository"
+                  title={primaryLinkTitle(v)}
                 >
                   {v.name}<span class="text-[var(--muted)] group-hover:text-[var(--primary)] transition-colors" aria-hidden="true">↗</span>
                 </a>
@@ -1225,7 +1236,7 @@
                 {/if}
               </div>
               <div class="text-[11px] text-[var(--muted)] font-mono flex items-center gap-1.5 flex-wrap">
-                <span>{v.arch} · {v.stack} · {v.license} · {scale.label} (★ {v.stars >= 1000 ? `${(v.stars / 1000).toFixed(1)}k` : v.stars})</span>
+                <span>{v.arch} · {v.stack} · {v.license} · {scale.label} ({popularityLabel(v)})</span>
                 {#if stealthHere > 0}
                   <span
                     class="text-[var(--emerald)]"
@@ -1277,16 +1288,18 @@
                   {v.traits.includes('gamedev') ? 'Play ↗' : 'Demo ↗'}
                 </a>
               {/if}
-              <a
-                href={v.repo}
-                target="_blank"
-                rel="noopener noreferrer"
-                onclick={() => trackEvent('repo_click', v.category)}
-                class="px-2 py-1 rounded-md bg-[var(--secondary)] border border-[var(--border)] text-[11px] font-medium text-[var(--fg)] group-hover:border-[var(--primary)] group-hover:text-[var(--primary)] hover:bg-[var(--primary)]/10 no-underline transition-colors"
-                title="Open GitHub repository"
-              >
-                GitHub ↗
-              </a>
+              {#each sourceLinks(v) as link (link.kind)}
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onclick={() => trackEvent('repo_click', v.category)}
+                  class="px-2 py-1 rounded-md bg-[var(--secondary)] border border-[var(--border)] text-[11px] font-medium text-[var(--fg)] group-hover:border-[var(--primary)] group-hover:text-[var(--primary)] hover:bg-[var(--primary)]/10 no-underline transition-colors"
+                  title={link.title}
+                >
+                  {link.label} ↗
+                </a>
+              {/each}
             </div>
           </div>
         </div>
@@ -1333,7 +1346,7 @@
                 <th class="p-2 text-left bg-[var(--secondary)] font-mono">
                   <div class="flex items-center gap-2 flex-wrap">
                     <a
-                      href={pv.repo}
+                      href={primaryUrl(pv)}
                       target="_blank"
                       rel="noopener noreferrer"
                       onclick={() => trackEvent('repo_click', pv.category)}

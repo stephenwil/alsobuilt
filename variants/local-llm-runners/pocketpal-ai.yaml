@@ -2,6 +2,9 @@ slug: pocketpal-ai
 category: local-llm-runners
 name: PocketPal AI
 repo: https://github.com/a-ghorbani/pocketpal-ai
+appStore: https://apps.apple.com/app/id6502579498
+playStore: https://play.google.com/store/apps/details?id=com.pocketpalai
+price: Free
 tagline: Offline mobile assistant running small GGUF open-weights LLMs directly on iOS and Android devices
 arch: Mobile
 model: Local LLM
