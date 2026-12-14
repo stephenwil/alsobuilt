@@ -1,0 +1,12 @@
+slug: revenue-scout-mcp
+category: mcp-tooling
+name: Revenue Scout MCP
+repo: https://github.com/akii-technologies/revenue-scout-plugins
+tagline: Hosted OAuth MCP server for reviewing sales leads and their source evidence within authorized Revenue Scout brands.
+arch: Web
+model: Cloud API
+license: Proprietary
+stage: Prod
+stack: Streamable HTTP + OAuth
+traits:
+  - mcp
