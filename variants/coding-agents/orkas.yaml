@@ -1,0 +1,15 @@
+slug: orkas
+category: coding-agents
+name: Orkas
+repo: https://github.com/Orkas-AI/Orkas
+tagline: Local-first desktop workspace coordinating installed Claude Code, Codex, and OpenCode sessions within shared projects.
+arch: Desktop
+model: Hybrid
+license: MIT
+stage: Prod
+stack: TypeScript + Electron
+traits:
+  - local-first
+  - multi-agent
+  - cli
+  - typescript
