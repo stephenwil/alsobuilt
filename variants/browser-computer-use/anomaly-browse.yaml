@@ -9,7 +9,7 @@ license: MIT
 stage: Beta
 stack: TypeScript + Chromium Extension + MCP
 region: Global
-stars: 1591
+stars: 1610
 traits:
   - browser
   - mcp

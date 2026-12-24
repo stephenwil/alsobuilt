@@ -9,7 +9,7 @@ license: Apache-2
 stage: Prod
 stack: Rust + Electron + MCP
 region: US
-stars: 58099
+stars: 58162
 traits:
   - rust
   - cli

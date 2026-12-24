@@ -9,7 +9,7 @@ license: BSD-3
 stage: Prod
 stack: Python + WebRTC + Daily
 region: US
-stars: 18117
+stars: 18147
 traits:
   - voice
   - realtime

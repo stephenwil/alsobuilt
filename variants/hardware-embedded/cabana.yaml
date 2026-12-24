@@ -12,7 +12,7 @@ lesson: >-
   C++/Qt inside openpilot for high-rate frame streaming.
 stack: JavaScript + React + CAN
 region: Global
-stars: 206
+stars: 207
 traits:
   - hardware
   - browser
