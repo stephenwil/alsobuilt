@@ -9,7 +9,7 @@ license: MIT
 stage: Beta
 stack: Rust + Ratatui
 region: Global
-stars: 3926
+stars: 3928
 traits:
   - cli
   - rust
