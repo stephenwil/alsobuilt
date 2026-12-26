@@ -34,7 +34,8 @@
         "gamedev-retro",
         "devtools-infra",
         "music-synthesis",
-        "mobile-apps"
+        "mobile-apps",
+        "browser-graphics"
       ]
     },
     "name": {

@@ -51,3 +51,7 @@
 - slug: mobile-apps
   name: Mobile Apps
   description: Indie and AI-powered apps on the App Store and Google Play, open-source or not
+
+- slug: browser-graphics
+  name: Browser graphics
+  description: Open-source browser graphics projects, tools, and libraries

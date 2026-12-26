@@ -65,6 +65,7 @@ body:
         - devtools-infra
         - music-synthesis
         - mobile-apps
+        - browser-graphics
         - other (suggest a new category below)
     validations:
       required: true

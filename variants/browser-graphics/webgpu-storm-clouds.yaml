@@ -1,0 +1,18 @@
+slug: webgpu-storm-clouds
+category: browser-graphics
+name: WebGPU storm clouds
+repo: https://github.com/anriku-ventures/webgpu-storm-clouds
+tagline: We built this WebGPU background for Anriku. The one-file demo includes a viewer for the WGSL shaders.
+arch: Browser
+model: Standalone
+license: MIT
+stage: Prod
+stack: TypeScript, WebGPU, WGSL
+region: Global
+stars: 2
+traits:
+  - browser
+  - typescript
+  - realtime
+x: 0.44
+'y': 0.34
