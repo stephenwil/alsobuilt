@@ -1,0 +1,17 @@
+slug: prism
+category: devtools-infra
+name: Prism
+repo: https://github.com/ThamaraiselvanS2005/prism
+tagline: Check translation JSON in CI and catch clipped text on multilingual pages.
+arch: CLI
+model: Standalone
+license: MIT
+stage: Beta
+stack: JavaScript, Node.js, Playwright, axe-core
+region: Global
+stars: 0
+traits:
+  - cli
+  - browser
+x: 0.41
+'y': 0.25
