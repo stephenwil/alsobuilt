@@ -9,7 +9,7 @@ license: Apache-2
 stage: Beta
 stack: Python + NetworkX + Kuzu + Vector DB
 region: Global
-stars: 34172
+stars: 34186
 traits:
   - python
   - rag

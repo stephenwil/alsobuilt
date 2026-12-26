@@ -9,7 +9,7 @@ license: Apache-2
 stage: Prod
 stack: Rust + Iced + libpcap
 region: Global
-stars: 44210
+stars: 44241
 traits:
   - rust
   - local-first
