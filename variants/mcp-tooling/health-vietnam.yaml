@@ -1,0 +1,17 @@
+slug: health-vietnam
+category: mcp-tooling
+name: HealthVietnam MCP
+repo: https://github.com/healthvietnam/healthvietnam.com
+demo: https://healthvietnam.com/mcp
+tagline: Zero-auth Remote MCP server with 12 read-only clinical tools, 60 browser-private calculators, 52 health quizzes, and 5 SKILL.md agent skills (Zero-PHI).
+arch: Web
+model: Cloud API
+license: Source
+stage: Prod
+stack: Streamable HTTP + SKILL.md
+region: VN
+stars: 7
+traits:
+  - mcp
+  - browser
+  - markdown
