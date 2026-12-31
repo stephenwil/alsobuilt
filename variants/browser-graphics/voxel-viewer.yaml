@@ -1,0 +1,19 @@
+slug: voxel-viewer
+category: browser-graphics
+name: Voxel Viewer
+repo: https://github.com/stephenwil/voxel-viewer
+tagline: Browser 3D voxel and sliced G-code viewer for multi-colour 3D prints with layer playback, cross-section cuts, and embeddable live progress
+arch: Browser
+model: Standalone
+license: MIT
+stage: Prod
+stack: TypeScript, Three.js, Vite, Web Workers
+region: Global
+stars: 0
+traits:
+  - browser
+  - typescript
+  - 3d-webgl
+  - realtime
+  - hardware
+  - local-first
