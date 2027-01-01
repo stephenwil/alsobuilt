@@ -9,7 +9,7 @@ license: MIT
 stage: Prod
 stack: Python + Playwright
 region: EU
-stars: 124750
+stars: 124799
 traits:
   - browser
   - python

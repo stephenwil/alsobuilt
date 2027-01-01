@@ -9,7 +9,7 @@ license: Apache-2
 stage: Beta
 stack: Python + MCP + A2A
 region: Global
-stars: 4022
+stars: 4027
 traits:
   - multi-agent
   - mcp

@@ -9,7 +9,7 @@ license: MIT
 stage: Prod
 stack: C++ + Qt + CAN
 region: Global
-stars: 2005
+stars: 2006
 traits:
   - hardware
   - local-first
