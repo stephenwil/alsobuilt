@@ -9,7 +9,7 @@ license: MIT
 stage: Prod
 stack: Rust + Tauri + whisper.cpp
 region: Global
-stars: 8583
+stars: 8590
 traits:
   - voice
   - local-first

@@ -9,7 +9,7 @@ license: Apache-2
 stage: Beta
 stack: Rust + ECS + wgpu
 region: Global
-stars: 51073
+stars: 51102
 traits:
   - gamedev
   - rust

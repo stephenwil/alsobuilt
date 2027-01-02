@@ -9,7 +9,7 @@ license: ISC
 stage: Prod
 stack: WebAssembly + TypeScript + CLI
 region: Global
-stars: 1562
+stars: 1561
 traits:
   - gamedev
   - local-first

@@ -9,7 +9,7 @@ license: Apache-2
 stage: Prod
 stack: Python + Pydantic + MCP
 region: US
-stars: 29194
+stars: 29214
 traits:
   - mcp
   - python

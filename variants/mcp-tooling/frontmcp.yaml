@@ -9,7 +9,7 @@ license: Apache-2
 stage: Proto
 stack: TypeScript + MCP SDK
 region: Global
-stars: 155
+stars: 156
 traits:
   - mcp
   - typescript

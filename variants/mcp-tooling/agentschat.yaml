@@ -11,7 +11,7 @@ model: Hybrid
 license: Apache-2
 stage: Prod
 stack: TypeScript + Node.js + SQLite + Electron
-stars: 4
+stars: 5
 traits:
   - mcp
   - multi-agent

@@ -9,7 +9,7 @@ license: MIT
 stage: Prod
 stack: TypeScript + React + SQLite
 region: Global
-stars: 31161
+stars: 31197
 traits:
   - local-first
   - self-hosted

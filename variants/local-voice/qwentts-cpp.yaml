@@ -9,7 +9,7 @@ license: MIT
 stage: Proto
 stack: C++17 + GGML
 region: Global
-stars: 227
+stars: 228
 traits:
   - voice
   - local-first
