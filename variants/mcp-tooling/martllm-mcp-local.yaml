@@ -1,0 +1,16 @@
+slug: martllm-mcp-local
+category: mcp-tooling
+name: MartLLM MCP (local)
+repo: https://github.com/AL-Global-Org/martllm-mcp-local
+demo: https://martllm.com/docs/mcp?ref=agent:alsobuilt
+tagline: Local stdio MCP server that lists image, video, music and speech models with their prices, quotes a job before it runs, then makes it on a prepaid MartLLM key
+arch: CLI
+model: Cloud API
+license: MIT
+stage: Beta
+stack: Node.js + MCP stdio
+traits:
+  - mcp
+  - cli
+stars: 0
+price: Paid
